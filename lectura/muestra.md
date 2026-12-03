@@ -4,7 +4,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 
 **Revisión humana:** las 10 marcadas con ★ se revisan comparando la ficha con su fuente oficial (¿cada condición dice lo que dice la fuente? ¿falta alguna?).
 
-**Cómo se trabaja (acordado el 2026-10-04):** ficha a ficha. Cada ficha se itera hasta cerrarla, sin reabrir las cerradas; cada error se convierte en una regla de lectura (`METODO.md`, sección 7) antes de pasar a la siguiente. Orden: M20 primero, después el resto de las ★ y luego las demás.
+**Cómo se trabaja:** ver `METODO.md`, sección 7. Las 28 primeras fichas forman la primera muestra; las 9 que quedaban el 2026-12-03 son la segunda muestra, en fichas ligeras.
 
 **Estado:** ☐ pendiente · ☑ ficha hecha (en `fichas/`).
 
@@ -71,28 +71,28 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | --- | --- | --- | --- | --- |
 | M33 | Prestaciones económicas a familias acogedoras de menores — **quitada** (2026-11-21): el acogimiento queda con la M38 | Andalucía | API de la Junta, trámite 73 | ☐ |
 | M34 | Prestaciones sociales a personas con discapacidad (antigua LISMI) — **quitada** (2026-11-21): la discapacidad ya está en M03 y M15 | Andalucía | API de la Junta, trámite 10660 | ☐ |
-| M35 | Ayuda complementaria al Ingreso Mínimo Vital | Andalucía | API de la Junta, trámite 25215 | ☐ |
-| M36 | Ayudas al alquiler para víctimas de violencia de género y personas desahuciadas | Andalucía | API de la Junta, trámite 24753 | ☐ |
+| M35 | Ayuda complementaria al Ingreso Mínimo Vital — **segunda muestra (ficha ligera)** | Andalucía | API de la Junta, trámite 25215 | ☐ |
+| M36 | Ayudas al alquiler para víctimas de violencia de género y personas desahuciadas — **segunda muestra (ficha ligera)** | Andalucía | API de la Junta, trámite 24753 | ☐ |
 | M37 | Prestació per a famílies amb infants — **quitada** (2026-11-21): parecida al complemento de ayuda para la infancia (M14) | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
-| M38 | Prestació per a l'acolliment en família aliena | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
+| M38 | Prestació per a l'acolliment en família aliena — **segunda muestra (ficha ligera)** | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
 | M39 | Renda garantida de ciutadania — **quitada** (2026-11-21): la renta mínima ya está con M13 y M35 | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
 | M40 | Beques Equitat (estudios universitarios) — **quitada** (2026-11-21): las becas ya están en M01 y M02 | Cataluña | Catálogo de trámites de la Generalitat / BDNS 920036 | ☐ |
 | M41 | Bono alquiler joven (bono alugueiro mocidade) — **quitada** (2026-11-21): es la misma ayuda que la M04 (Canarias) | Galicia | Sede de la Xunta / IGVS | ☐ |
-| M42 | Tarxeta Benvida (nacimientos) | Galicia | Sede de la Xunta (comprobar que sigue vigente) | ☐ |
-| M43 | Ayudas económicas a familias numerosas | Castilla-La Mancha | Catálogo de la Junta, SIIJ | ☐ |
+| M42 | Tarxeta Benvida (nacimientos) — **segunda muestra (ficha ligera)** | Galicia | Sede de la Xunta (comprobar que sigue vigente) | ☐ |
+| M43 | Ayudas económicas a familias numerosas — **segunda muestra (ficha ligera)** | Castilla-La Mancha | Catálogo de la Junta, SIIJ | ☐ |
 | M44 | Ayudas de emergencia social — **quitada** (2026-11-21): la emergencia social ya está con M09 y M12 | Castilla-La Mancha | Catálogo de la Junta, S609 | ☐ |
 | M45 ★ | Subvención por contratar a una persona empleada de hogar — **cerrada** | Madrid | Sede de la Comunidad de Madrid | ☑ |
-| M46 | Valoración de atención temprana | Madrid | Sede de la Comunidad de Madrid | ☐ |
-| M51 | Reconocimiento de la situación de dependencia (añadida el 2026-11-21: tipo "reconocimiento", paso previo de la M19) | Madrid | Sede de la Comunidad de Madrid | ☐ |
+| M46 | Valoración de atención temprana — **segunda muestra (ficha ligera)** | Madrid | Sede de la Comunidad de Madrid | ☐ |
+| M51 | Reconocimiento de la situación de dependencia (añadida el 2026-11-21: tipo "reconocimiento", paso previo de la M19) — **segunda muestra (ficha ligera)** | Madrid | Sede de la Comunidad de Madrid | ☐ |
 
 ## G. Municipales — 4
 
 | # | Ayuda | Municipio | Dónde se lee | Estado |
 | --- | --- | --- | --- | --- |
 | M47 ★ | Bonificación del IBI por familia numerosa — **cerrada** | Madrid | Ayuntamiento de Madrid | ☑ |
-| M48 | Ayudas Económicas Familiares | Sevilla | Ayuntamiento de Sevilla | ☐ |
+| M48 | Ayudas Económicas Familiares — **segunda muestra (ficha ligera)** | Sevilla | Ayuntamiento de Sevilla | ☐ |
 | M49 | Prestaciones Económicas Individualizadas — **quitada** (2026-11-21): la emergencia municipal ya está con M09 y M12 | València | Sede del Ayuntamiento | ☐ |
-| M50 | Precios de las escoles bressol con tarifación social | Barcelona | Ayuntamiento de Barcelona | ☐ |
+| M50 | Precios de las escoles bressol con tarifación social — **segunda muestra (ficha ligera)** | Barcelona | Ayuntamiento de Barcelona | ☐ |
 
 ## Cómo es cada ficha (`fichas/Mxx.md`)
 
