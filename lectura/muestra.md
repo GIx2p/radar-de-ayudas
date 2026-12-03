@@ -42,7 +42,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 
 | # | Ayuda | Dónde se lee | Estado |
 | --- | --- | --- | --- |
-| M21 | Deducción estatal por familia numerosa | Agencia Tributaria | ☐ |
+| M21 | Deducción estatal por familia numerosa — **cerrada** | Agencia Tributaria | ☑ |
 | M22 | Deducción estatal por maternidad — **quitada** (2026-11-21): mismo mecanismo que la M21 | Agencia Tributaria | ☐ |
 | M23 | Deducción por gastos educativos (Madrid) — **quitada** (2026-11-21): ya hay dos deducciones autonómicas (M24 y M25) y una foral (M26) | Agencia Tributaria | ☐ |
 | M24 ★ | Deducción por nacimiento o adopción (Cataluña) — **cerrada** | Agencia Tributaria | ☑ |
