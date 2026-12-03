@@ -11,14 +11,15 @@ import sys
 t = open(sys.argv[1], encoding='utf-8').read()
 
 
-def seccion(titulo, siguiente):
+def seccion(titulo):
+    """Desde el título hasta el siguiente título de nivel 2 (vale para la ficha completa y la ligera)."""
     a = t.index('## ' + titulo)
-    b = t.index('## ' + siguiente, a)
-    return t[a:b]
+    m = re.search(r'^## ', t[a + 3:], re.M)
+    return t[a:a + 3 + m.start()] if m else t[a:]
 
 
-req = seccion('Requisitos de la norma', 'Importe')
-imp = seccion('Importe', 'Observaciones')
+req = seccion('Requisitos de la norma')
+imp = seccion('Importe')
 filas = {int(n) for n in re.findall(r'^\| (\d+) \|', req, re.M)}
 apartados = [re.sub(r'[:\s]+$', '', x).strip()
              for x in re.findall(r'^- \*\*([^*]+)\*\*', imp, re.M)]
