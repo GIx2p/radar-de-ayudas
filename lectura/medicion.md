@@ -44,7 +44,7 @@ Medido el 2026-12-04 (método en `METODO.md`, sección 7, punto 5). Un lector au
 | Cómo se obtiene, error real | 0 | 2 (M04, M05) |
 | Ingresos, discutible | 2 (M15, M26) | 1 (M26) |
 
-**Fichas sin ningún error real en el filtro preliminar:** Haiku, 21 de 27; Sonnet, 22 de 27 (sin contar las discutibles).
+**Fichas sin ningún error real** (sin contar las discutibles): Haiku, 21 de 27; Sonnet, 22 de 27. Solo en el filtro preliminar: Haiku, 21; Sonnet, 24 (sus otros dos fallos, en la M04 y la M05, son de cómo se obtiene).
 
 ### Por ficha (cuentas automáticas: esconde / de más; y los demás fallos)
 
