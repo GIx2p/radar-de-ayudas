@@ -83,7 +83,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | M44 | Ayudas de emergencia social — **quitada** (2026-11-21): la emergencia social ya está con M09 y M12 | Castilla-La Mancha | Catálogo de la Junta, S609 | ☐ |
 | M45 ★ | Subvención por contratar a una persona empleada de hogar — **cerrada** | Madrid | Sede de la Comunidad de Madrid | ☑ |
 | M46 | Valoración de atención temprana — **segunda muestra (ficha ligera), cerrada** | Madrid | Sede de la Comunidad de Madrid | ☑ |
-| M51 | Reconocimiento de la situación de dependencia (añadida el 2026-11-21: tipo "reconocimiento", paso previo de la M19) — **segunda muestra (ficha ligera)** | Madrid | Sede de la Comunidad de Madrid | ☐ |
+| M51 | Reconocimiento de la situación de dependencia (añadida el 2026-11-21: tipo "reconocimiento", paso previo de la M19) — **segunda muestra (ficha ligera), cerrada** | Madrid | Sede de la Comunidad de Madrid | ☑ |
 
 ## G. Municipales — 4
 
