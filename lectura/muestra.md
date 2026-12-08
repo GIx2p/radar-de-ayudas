@@ -92,7 +92,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | M47 ★ | Bonificación del IBI por familia numerosa — **cerrada** | Madrid | Ayuntamiento de Madrid | ☑ |
 | M48 | Ayudas Económicas Familiares — **segunda muestra (ficha ligera)** | Sevilla | Ayuntamiento de Sevilla | ☐ |
 | M49 | Prestaciones Económicas Individualizadas — **quitada** (2026-11-21): la emergencia municipal ya está con M09 y M12 | València | Sede del Ayuntamiento | ☐ |
-| M50 | Precios de las escoles bressol con tarifación social — **segunda muestra (ficha ligera)** | Barcelona | Ayuntamiento de Barcelona | ☐ |
+| M50 | Precios de las escoles bressol con tarifación social — **segunda muestra (ficha ligera), cerrada** | Barcelona | Ayuntamiento de Barcelona | ☑ |
 
 ## Cómo es cada ficha (`fichas/Mxx.md`)
 
