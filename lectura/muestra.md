@@ -71,7 +71,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | --- | --- | --- | --- | --- |
 | M33 | Prestaciones económicas a familias acogedoras de menores — **quitada** (2026-11-21): el acogimiento queda con la M38 | Andalucía | API de la Junta, trámite 73 | ☐ |
 | M34 | Prestaciones sociales a personas con discapacidad (antigua LISMI) — **quitada** (2026-11-21): la discapacidad ya está en M03 y M15 | Andalucía | API de la Junta, trámite 10660 | ☐ |
-| M35 | Ayuda complementaria al Ingreso Mínimo Vital — **segunda muestra (ficha ligera)** | Andalucía | API de la Junta, trámite 25215 | ☐ |
+| M35 | Ayuda complementaria al Ingreso Mínimo Vital — **segunda muestra (ficha ligera), cerrada** | Andalucía | API de la Junta, trámite 25215 | ☑ |
 | M36 | Ayudas al alquiler para víctimas de violencia de género y personas desahuciadas — **segunda muestra (ficha ligera)** | Andalucía | API de la Junta, trámite 24753 | ☐ |
 | M37 | Prestació per a famílies amb infants — **quitada** (2026-11-21): parecida al complemento de ayuda para la infancia (M14) | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
 | M38 | Prestació per a l'acolliment en família aliena — **segunda muestra (ficha ligera)** | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
