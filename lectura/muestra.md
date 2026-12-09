@@ -74,7 +74,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | M35 | Ayuda complementaria al Ingreso Mínimo Vital — **segunda muestra (ficha ligera), cerrada** | Andalucía | API de la Junta, trámite 25215 | ☑ |
 | M36 | Ayudas al alquiler para víctimas de violencia de género y personas desahuciadas — **segunda muestra (ficha ligera), cerrada** | Andalucía | API de la Junta, trámite 24753 | ☑ |
 | M37 | Prestació per a famílies amb infants — **quitada** (2026-11-21): parecida al complemento de ayuda para la infancia (M14) | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
-| M38 | Prestació per a l'acolliment en família aliena — **segunda muestra (ficha ligera)** | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
+| M38 | Prestació per a l'acolliment en família aliena — **segunda muestra (ficha ligera), cerrada** | Cataluña | Catálogo de trámites de la Generalitat | ☑ |
 | M39 | Renda garantida de ciutadania — **quitada** (2026-11-21): la renta mínima ya está con M13 y M35 | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
 | M40 | Beques Equitat (estudios universitarios) — **quitada** (2026-11-21): las becas ya están en M01 y M02 | Cataluña | Catálogo de trámites de la Generalitat / BDNS 920036 | ☐ |
 | M41 | Bono alquiler joven (bono alugueiro mocidade) — **quitada** (2026-11-21): es la misma ayuda que la M04 (Canarias) | Galicia | Sede de la Xunta / IGVS | ☐ |
