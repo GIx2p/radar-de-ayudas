@@ -78,7 +78,7 @@ Muestra variada para la lectura abierta del H5 (método en `METODO.md`, sección
 | M39 | Renda garantida de ciutadania — **quitada** (2026-11-21): la renta mínima ya está con M13 y M35 | Cataluña | Catálogo de trámites de la Generalitat | ☐ |
 | M40 | Beques Equitat (estudios universitarios) — **quitada** (2026-11-21): las becas ya están en M01 y M02 | Cataluña | Catálogo de trámites de la Generalitat / BDNS 920036 | ☐ |
 | M41 | Bono alquiler joven (bono alugueiro mocidade) — **quitada** (2026-11-21): es la misma ayuda que la M04 (Canarias) | Galicia | Sede de la Xunta / IGVS | ☐ |
-| M42 | Tarxeta Benvida (nacimientos) — **segunda muestra (ficha ligera)** | Galicia | Sede de la Xunta (comprobar que sigue vigente) | ☐ |
+| M42 | Tarxeta Benvida (nacimientos) — **segunda muestra (ficha ligera), cerrada** | Galicia | Sede de la Xunta | ☑ |
 | M43 | Ayudas económicas a familias numerosas — **segunda muestra (ficha ligera)** | Castilla-La Mancha | Catálogo de la Junta, SIIJ | ☐ |
 | M44 | Ayudas de emergencia social — **quitada** (2026-11-21): la emergencia social ya está con M09 y M12 | Castilla-La Mancha | Catálogo de la Junta, S609 | ☐ |
 | M45 ★ | Subvención por contratar a una persona empleada de hogar — **cerrada** | Madrid | Sede de la Comunidad de Madrid | ☑ |
