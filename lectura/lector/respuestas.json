@@ -39,7 +39,7 @@
  "M21": {"tipo": "beneficio fiscal", "como": "por derecho", "quien": "Estado", "territorio": {"ambito": "estado", "lugar": "", "excepto": ["País Vasco", "Navarra"]},
    "vias": [[{"e": "familia numerosa"}], [{"e": "monoparental"}]], "ingresos": false, "ingresos_clave": [], "cifras_clave": ["1.200", "600"], "plazo_ok": ["permanente", "en la declaración del ejercicio"]},
  "M24": {"tipo": "beneficio fiscal", "como": "por derecho", "quien": "comunidad autónoma", "territorio": {"ambito": "comunidad", "lugar": "Cataluña", "excepto": []},
-   "vias": [[{"e": "edad", "nacido": "2007-01-02/"}]], "ingresos": false, "ingresos_clave": [], "cifras_clave": ["300", "150"], "plazo_ok": ["en la declaración del ejercicio"]},
+   "vias": [[]], "ingresos": false, "ingresos_clave": [], "cifras_clave": ["300", "150"], "plazo_ok": ["en la declaración del ejercicio"]},
  "M25": {"tipo": "beneficio fiscal", "como": "por derecho", "quien": "comunidad autónoma", "territorio": {"ambito": "comunidad", "lugar": "Galicia", "excepto": []},
    "vias": [[{"e": "edad", "nacido": "1990-01-01/"}]], "ingresos": true, "ingresos_clave": ["base imponible"], "cifras_clave": ["300", "600"], "plazo_ok": ["en la declaración del ejercicio"]},
  "M26": {"tipo": "beneficio fiscal", "como": "por derecho", "quien": "comunidad autónoma", "territorio": {"ambito": "provincia", "lugar": "Bizkaia", "excepto": []},
