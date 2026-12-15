@@ -5,7 +5,9 @@ Uso: python comprobar_informe.py informe.txt Mxx.md norma1.txt [norma2.txt ...]
 Para cada objeción numerada del informe ("1.", "2."...):
 - lo citado en la línea "Norma:" debe estar, letra a letra, en alguna norma;
 - lo citado en la línea "Ficha:" debe estar en la ficha.
-Los espacios y saltos de línea no cuentan, ni las comillas « » " " o “ ”.
+Los espacios y saltos de línea no cuentan, ni las comillas « » " " o “ ”, ni las marcas de
+formato de la ficha (* de negritas y cursivas, ` de las etiquetas), ni el guion de una palabra
+partida a final de línea ("pa- dres" cuenta como "padres").
 "[…]" o "(...)" dentro de una cita separa trozos que se buscan por separado.
 Al final dice qué objeciones traen alguna cita que no existe.
 """
@@ -16,6 +18,8 @@ import sys
 def norm(s):
     s = s.replace(' ', ' ').replace('«', '').replace('»', '').replace('“', '').replace('”', '')
     s = s.replace('"', '').replace('‘', "'").replace('’', "'")
+    s = s.replace('*', '').replace('`', '')
+    s = re.sub(r'(?<=\w)-\s*(?=\w)', '', s)
     return re.sub(r'\s+', ' ', s).strip().lower()
 
 
