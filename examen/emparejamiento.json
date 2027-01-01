@@ -64,6 +64,8 @@
    {"n": "E8", "ayuda": "Incremento de la deducción por maternidad por guardería", "ficha": null},
    {"n": "E9", "ayuda": "Mínimo por descendiente", "ficha": null},
    {"n": "E10", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "E11", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E12", "ayuda": "Bono social térmico", "ficha": null},
    {"n": "C1", "ayuda": "Deducción autonómica por nacimiento", "ficha": "M24"},
    {"n": "C2", "ayuda": "Subvención del alquiler para jóvenes", "ficha": null},
    {"n": "C3", "ayuda": "Subvenciones para guarderías privadas", "ficha": null},
@@ -121,6 +123,8 @@
    {"n": "E1", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
    {"n": "E2", "ayuda": "Reducción de jornada por guarda legal", "ficha": "M27"},
    {"n": "E3", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "E4", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E5", "ayuda": "Bono social térmico", "ficha": null},
    {"n": "D1", "ayuda": "Deducción foral por descendientes", "ficha": "M26"},
    {"n": "C1", "ayuda": "Ayuda del Gobierno Vasco por reducción de jornada", "ficha": null}
   ],

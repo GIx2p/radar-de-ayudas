@@ -8,13 +8,15 @@ Qué lee:
 - filtros.json: los filtros de las fichas y de los reconocimientos, pasados del libro de códigos.
 - emparejamiento.json: qué ficha corresponde a cada ayuda esperada.
 - ../lectura/libro-de-codigos.md: para comprobar que sus filtros no han cambiado.
+- ingresos.py: la cuenta de los ingresos y el límite de cada ficha.
 - familias.md y F1.md a F10.md: el examen, para comprobar que los datos de arriba coinciden con él.
 
 Cómo filtra (reglas generales del libro de códigos):
 - Cada condición se cumple, no se cumple o no se sabe. Lo que no se sabe no descarta.
 - Una ficha sale si el territorio incluye el lugar donde vive la familia y nada la descarta.
 - Las condiciones de una persona las tiene que cumplir todas la misma persona.
-- Los ingresos y el patrimonio no descartan hasta la parte 4 del H6. Las ayudas con el plazo cerrado salen igual.
+- Los ingresos descartan cuando pasan del límite incluso con la cuenta más favorable (ingresos.py).
+- El patrimonio es una pregunta complementaria y el examen no lo dice: no descarta. Las ayudas con el plazo cerrado salen igual.
 - Si la familia puede pedir un reconocimiento, las fichas que solo esperan por él salen «detrás», aparte.
 
 Qué mide:
@@ -27,12 +29,14 @@ import hashlib, json, re, sys
 from datetime import date
 from pathlib import Path
 
+from ingresos import DE_UNA_PERSONA, MEDIDAS, SOLO_AVISAN, cabe
+
 EXAMEN = Path(__file__).resolve().parent
 LECTURA = EXAMEN.parent / 'lectura'
 
 # Lo que pueden decir las familias y los filtros. Cualquier otra palabra es un error de escritura y no se mide.
 CLAVES_FAMILIA = {'lugar', 'personas', 'pareja', 'titulo_familia_numerosa', 'embarazo', 'cuida_a_un_familiar', 'vivienda',
-                  'ingresos_iprem', 'complementarias', 'notas'}
+                  'ingresos_iprem', 'ingresos_desde', 'complementarias', 'notas'}
 CLAVES_PERSONA = {'quien', 'es', 'nacimiento', 'dedicacion', 'vive_en_otra_casa', 'llegada', 'discapacidad', 'dependencia',
                   'enfermedad_grave', 'ayuda_en_el_dia_a_dia', 'busca_alquiler', 'pension', 'nivel_de_estudios', 'apoyo_para_estudiar',
                   'problemas_de_desarrollo', 'gafas', 'guarderia_municipal', 'cotizado', 'la_cuida_su_familia', 'tipo_de_acogimiento'}
@@ -56,13 +60,12 @@ DESCARTADAS = {
     'F2': {'M21': 'Deducciones del IRPF por maternidad, por familia numerosa', 'M27': 'Permisos y reducciones de jornada',
            'M28': 'Permisos y reducciones de jornada'},
     'F3': {'M13': 'Ingreso Mínimo Vital', 'M19': 'Prestación económica para cuidados en el entorno familiar'},
-    'F4': {'M13': 'Ingreso Mínimo Vital', 'M30': 'Bono social eléctrico'},
+    'F4': {'M13': 'Ingreso Mínimo Vital'},
     'F6': {'M14': 'Ayudas por hijos (complemento de infancia', 'M17': 'Prestaciones por desempleo'},
     'F7': {'M27': 'Permisos y reducciones de jornada'},
     'F8': {'M27': 'Permisos y reducciones de jornada', 'M28': 'Permisos y reducciones de jornada'},
     'F9': {'M01': 'Becas generales del Ministerio de Educación', 'M13': 'Ingreso Mínimo Vital',
-           'M21': 'Deducciones estatales del IRPF (maternidad, familia numerosa', 'M28': 'Permiso parental',
-           'M30': 'Bono social eléctrico'},
+           'M21': 'Deducciones estatales del IRPF (maternidad, familia numerosa', 'M28': 'Permiso parental'},
     'F10': {'M13': 'Ingreso Mínimo Vital', 'M15': 'Asignación por hijo o menor a cargo', 'M28': 'Permiso parental'},
 }
 
@@ -108,6 +111,9 @@ class Perfil:
     def __init__(self, familia, ref, reconocimientos, supuestos=()):
         self.f, self.ref, self.reconocimientos, self.supuestos = familia, ref, reconocimientos, set(supuestos)
         self.compl = familia.get('complementarias', {})
+
+    def edad(self, p):
+        return edad(p['nacimiento'], self.ref)
 
     def personas(self, quien):
         en_casa, quien = quien.endswith(EN_CASA), quien.removesuffix(EN_CASA)
@@ -197,7 +203,7 @@ class Perfil:
     def del_hogar(self, c, p):
         e = c['e']
         if e == 'ingresos':
-            return None  # hasta la parte 4 del H6
+            return cabe(c['medida'], self, p)
         if e == 'embarazo':
             return bool(self.f.get('embarazo'))
         if e == 'cuida a un familiar':
@@ -282,6 +288,10 @@ def errores_del_filtro(c, con_persona=False):
         return []
     if c.get('e') not in DE_LA_PERSONA | DEL_HOGAR:
         return [f"no conoce la etiqueta «{c.get('e')}»"]
+    if c['e'] == 'ingresos' and c.get('medida') not in set(MEDIDAS) | SOLO_AVISAN:
+        return [f"no conoce la medida de ingresos «{c.get('medida')}»"]
+    if c['e'] == 'ingresos' and c['medida'] in DE_UNA_PERSONA and not con_persona:
+        return ['no sabe de quién son los ingresos']
     return [] if con_persona or c['e'] in DEL_HOGAR else [f"la etiqueta «{c['e']}» no dice de quién es"]
 
 
@@ -314,6 +324,8 @@ def comprueba(familias, pares, filtros, ref):
             if apuntados[x].get('sello') != sello(libro[x]):
                 errores.append(f'{x}: su filtro ha cambiado en el libro de códigos. Repasar filtros.json y poner el sello {sello(libro[x])}')
             errores += [f'{x}: el programa {e}' for e in errores_del_filtro(apuntados[x]['filtro'])]
+            if set(re.findall(r'"medida": "(.+?)"', json.dumps(apuntados[x]['filtro']))) - {x}:
+                errores.append(f'{x}: usa la medida de ingresos de otra ficha')
 
     if set(familias) != set(pares):
         errores.append('familias.json y emparejamiento.json no tienen las mismas familias')
@@ -339,6 +351,7 @@ def comprueba(familias, pares, filtros, ref):
 
 def mide(k, familia, lista, filtros, ref):
     salen, detras, puede_pedir, visibles = filtra(familia, filtros, ref)
+    sin_mirar_ingresos = filtra({**familia, 'ingresos_iprem': None, 'ingresos_desde': None}, filtros, ref)[0]
     con_ficha = [p for p in lista if p['ficha']]
     falta = [p for p in con_ficha if p['ficha'] not in salen]
     por_detras = [p for p in falta if p['ficha'] in detras and p.get('detras_de') in salen]
@@ -352,7 +365,7 @@ def mide(k, familia, lista, filtros, ref):
         'escondidas': [p for p in falta if p not in por_detras and p['ficha'] not in visibles],
         'descartadas': [m for m in resto if m in DESCARTADAS.get(k, {})],
         'sin_nombrar': [m for m in resto if m not in DESCARTADAS.get(k, {})],
-        'por_ingresos': [m for m in resto if 'ingresos' in salen[m]],
+        'por_ingresos': [m for m in sin_mirar_ingresos if m not in salen],
         'detras_sin_esperar': [m for m in detras if m not in {p['ficha'] for p in con_ficha}],
         'reconocimientos': puede_pedir,
         'reconocimientos_mal': sorted(set(puede_pedir) ^ set(del_examen)),
@@ -399,6 +412,7 @@ def main():
             ('Solo en la línea siempre visible', [f"{p['n']} {p['ficha']} {p['ayuda']}" for p in r['visibles']]),
             ('Sobra, el examen la descarta', [f'{m} {titulo(m)}{por_saber(m)}' for m in r['descartadas']]),
             ('Sale y el examen no la nombra', [f'{m} {titulo(m)}{por_saber(m)}' for m in r['sin_nombrar']]),
+            ('Descartadas por los ingresos', [f'{m} {titulo(m)}' for m in r['por_ingresos']]),
             ('Sale detrás de otra y el examen no la nombra', [f"{m} {titulo(m)}: {', '.join(detras[m])}" for m in r['detras_sin_esperar']]),
             ('Reconocimientos que podría pedir', r['reconocimientos']),
             ('Reconocimientos que no coinciden con el examen', r['reconocimientos_mal']),
@@ -418,7 +432,7 @@ def main():
     print('Ruido:                            ', parte(n['descartadas'] + n['sin_nombrar'], n['salen']))
     print('  El examen las descarta:         ', n['descartadas'])
     print('  El examen no las nombra:        ', n['sin_nombrar'])
-    print('  De ellas, por los ingresos:     ', n['por_ingresos'], '(no descartan hasta la parte 4 del H6)')
+    print('Descartadas por los ingresos:     ', n['por_ingresos'])
     print('Reconocimientos que salen:        ', n['reconocimientos'], '· no coinciden con el examen:', n['reconocimientos_mal'])
 
     sobran = {}

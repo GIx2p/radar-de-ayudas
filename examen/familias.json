@@ -1,5 +1,5 @@
 {
- "_nota": "Las diez familias inventadas del examen, como contestarían a las preguntas del Radar (PROYECTO.md, sección 6). Los datos salen de familias.md, que es el que manda: si los dos no coinciden, se corrige este. En las preguntas principales, lo que no aparece es un «no»: familias.md dice todas las situaciones de cada familia. En las complementarias, lo que no aparece es un «no lo sé», que no descarta. discapacidad: grado en %, o «sin certificado». dependencia: grado 1, 2 o 3. ingresos_iprem: veces el IPREM, [mínimo, máximo]; null si familias.md no lo da. municipio null: el examen no nombra el pueblo. Lo que se ha tenido que interpretar está en «notas».",
+ "_nota": "Las diez familias inventadas del examen, como contestarían a las preguntas del Radar (PROYECTO.md, sección 6). Los datos salen de familias.md, que es el que manda: si los dos no coinciden, se corrige este. En las preguntas principales, lo que no aparece es un «no»: familias.md dice todas las situaciones de cada familia. En las complementarias, lo que no aparece es un «no lo sé», que no descarta. discapacidad: grado en %, o «sin certificado». dependencia: grado 1, 2 o 3. ingresos_iprem: veces el IPREM, [mínimo, máximo], de toda la familia y antes de impuestos; null si familias.md no lo da. ingresos_desde: euros al año que superan, si el examen lo dice de otra forma. municipio null: el examen no nombra el pueblo. Lo que se ha tenido que interpretar está en «notas».",
  "fecha_referencia": "2026-10-01",
  "familias": {
   "F1": {
@@ -27,8 +27,8 @@
    "personas": [
     {"quien": "Mujer", "es": "adulto", "nacimiento": "1945-06-12", "dedicacion": ["pensionista"], "dependencia": 2, "pension": "viudedad"}
    ],
-   "vivienda": "propiedad", "ingresos_iprem": null,
-   "notas": ["No se sabe quién la cuida: lo decidió Gigi el 2027-01-01. Por eso le sale la M19, que el examen descarta.", "Ingresos: familias.md solo dice «pensión mínima», sin compararla con el IPREM."]
+   "vivienda": "propiedad", "ingresos_iprem": null, "ingresos_desde": 8803.20,
+   "notas": ["No se sabe quién la cuida: lo decidió Gigi el 2027-01-01. Por eso le sale la M19, que el examen descarta.", "Ingresos: familias.md solo dice «pensión mínima»; F3.md añade que supera la renta garantizada de una persona sola (733,60 € al mes)."]
   },
   "F4": {
    "lugar": {"comunidad": "Cataluña", "provincia": "Barcelona", "municipio": "Barcelona"},

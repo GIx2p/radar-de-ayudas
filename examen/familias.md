@@ -35,6 +35,8 @@ Cambian qué ayudas corresponden a cada familia.
 | F9 | Los dos trabajan por cuenta ajena | En propiedad, con hipoteca | Española |
 | F10 | Los dos trabajan por cuenta ajena | En propiedad, sin hipoteca | Española |
 
+Los ingresos se leen como lo que gana toda la familia en un año, antes de impuestos y sin cambios de un año a otro. El examen no dice cómo se reparten: se usa el reparto más favorable.
+
 ## Respuestas a las preguntas complementarias
 
 Decididas por Gigi el 2027-01-01, al pasar el banco de pruebas al perfil nuevo. En las preguntas complementarias, lo que no está en este documento es un «no lo sé», que no descarta ninguna ayuda.
