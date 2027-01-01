@@ -1,15 +1,5 @@
 {
  "_nota": "Qué ficha (lectura/fichas/Mxx.md) corresponde a cada una de las ayudas esperadas del examen (F1.md a F10.md). Aprobado por Gigi el 2027-01-01. n: número de la ayuda en el fichero de su familia. ayuda: nombre corto, solo para leerlo; el texto completo, el «Seguro» o «Podría» y la fuente están en el fichero de la familia. ficha: null si no tiene. detras_de: la ficha no sale hasta tener un reconocimiento previo, y se cuenta aparte si sale la ficha de ese reconocimiento. parecida: ficha que se parece pero no es la misma ayuda.",
- "correcciones": {
-  "_nota": "Filtros que se leen de aquí y no de lectura/lector/respuestas.json, porque la hoja no recoge entero lo que dice el libro de códigos (parte 5). La hoja no se toca: es la de la medición del H5.",
-  "M21": {
-   "motivo": "El libro pide familia numerosa, o monoparental con dos o más miembros menores de 25 años o con discapacidad a cualquier edad. La hoja solo dice «monoparental».",
-   "vias": [
-    [{"e": "familia numerosa"}],
-    [{"e": "monoparental"}, {"e": "miembros", "minimo": 2, "alguna_de": [{"e": "edad", "max": 25}, {"e": "discapacidad", "min": 0}]}]
-   ]
-  }
- },
  "familias": {
   "F1": [
    {"n": "E1", "ayuda": "Asignación por hijo a cargo con discapacidad", "ficha": "M15"},

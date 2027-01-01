@@ -1,104 +1,105 @@
 {
- "_nota": "Las diez familias inventadas del examen, como rellenarían el perfil del Radar (PROYECTO.md, sección 6). Los datos salen de familias.md, que es el que manda: si los dos no coinciden, se corrige este. Solo se marcan las situaciones que familias.md dice de cada miembro; lo que se ha tenido que interpretar está en «notas». discapacidad: grado en %. dependencia: grado 1, 2 o 3. ingresos_iprem: veces el IPREM, [mínimo, máximo]; null si familias.md no lo da (hoy los ingresos no excluyen). municipio null: el examen no nombra el pueblo.",
+ "_nota": "Las diez familias inventadas del examen, como contestarían a las preguntas del Radar (PROYECTO.md, sección 6). Los datos salen de familias.md, que es el que manda: si los dos no coinciden, se corrige este. En las preguntas principales, lo que no aparece es un «no»: familias.md dice todas las situaciones de cada familia. En las complementarias, lo que no aparece es un «no lo sé», que no descarta. discapacidad: grado en %, o «sin certificado». dependencia: grado 1, 2 o 3. ingresos_iprem: veces el IPREM, [mínimo, máximo]; null si familias.md no lo da. municipio null: el examen no nombra el pueblo. Lo que se ha tenido que interpretar está en «notas».",
  "fecha_referencia": "2026-10-01",
  "familias": {
   "F1": {
    "lugar": {"comunidad": "Madrid", "provincia": "Madrid", "municipio": "Madrid"},
-   "tipo_familia": "numerosa general", "acogimiento": false, "ingresos_iprem": [4, 6],
-   "miembros": [
-    {"quien": "Padre", "nacimiento": "1983-03-15", "situaciones": {}},
-    {"quien": "Madre", "nacimiento": "1986-07-22", "situaciones": {}},
-    {"quien": "Hijo mayor", "nacimiento": "2018-02-10", "situaciones": {}},
-    {"quien": "Hijo pequeño", "nacimiento": "2023-05-14", "situaciones": {"discapacidad": 40}}
+   "personas": [
+    {"quien": "Padre", "es": "progenitor", "nacimiento": "1983-03-15", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Madre", "es": "progenitor", "nacimiento": "1986-07-22", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Hijo mayor", "es": "hijo", "nacimiento": "2018-02-10"},
+    {"quien": "Hijo pequeño", "es": "hijo", "nacimiento": "2023-05-14", "discapacidad": 40}
    ],
+   "pareja": ["Padre", "Madre"], "titulo_familia_numerosa": "general", "vivienda": "propiedad", "ingresos_iprem": [4, 6],
    "notas": []
   },
   "F2": {
    "lugar": {"comunidad": "Andalucía", "provincia": "Sevilla", "municipio": "Sevilla"},
-   "tipo_familia": "monoparental", "acogimiento": false, "ingresos_iprem": [0, 1],
-   "miembros": [
-    {"quien": "Madre", "nacimiento": "1991-11-08", "situaciones": {"desempleo": true}},
-    {"quien": "Hijo", "nacimiento": "2020-03-03", "situaciones": {}}
+   "personas": [
+    {"quien": "Madre", "es": "progenitor", "nacimiento": "1991-11-08", "dedicacion": ["en paro"]},
+    {"quien": "Hijo", "es": "hijo", "nacimiento": "2020-03-03", "apoyo_para_estudiar": false}
    ],
+   "vivienda": "alquiler", "ingresos_iprem": [0, 1],
    "notas": []
   },
   "F3": {
-   "lugar": {"comunidad": "Castilla y León", "provincia": "Soria", "municipio": null},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": null,
-   "miembros": [
-    {"quien": "Mujer", "nacimiento": "1945-06-12", "situaciones": {"dependencia": 2}}
+   "lugar": {"comunidad": "Castilla y León", "provincia": "Soria", "municipio": null, "habitantes": 800},
+   "personas": [
+    {"quien": "Mujer", "es": "adulto", "nacimiento": "1945-06-12", "dedicacion": ["pensionista"], "dependencia": 2, "pension": "viudedad"}
    ],
-   "notas": ["Pueblo de unos 800 habitantes.", "Ingresos: familias.md solo dice «pensión mínima», sin compararla con el IPREM."]
+   "vivienda": "propiedad", "ingresos_iprem": null,
+   "notas": ["No se sabe quién la cuida: lo decidió Gigi el 2027-01-01. Por eso le sale la M19, que el examen descarta.", "Ingresos: familias.md solo dice «pensión mínima», sin compararla con el IPREM."]
   },
   "F4": {
    "lugar": {"comunidad": "Cataluña", "provincia": "Barcelona", "municipio": "Barcelona"},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": [3, 4],
-   "miembros": [
-    {"quien": "Progenitor 1", "nacimiento": "1995-09-20", "situaciones": {}},
-    {"quien": "Progenitor 2", "nacimiento": "1997-01-05", "situaciones": {}},
-    {"quien": "Bebé", "nacimiento": "2026-05-12", "situaciones": {}}
+   "personas": [
+    {"quien": "Progenitor 1", "es": "progenitor", "nacimiento": "1995-09-20", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Progenitor 2", "es": "progenitor", "nacimiento": "1997-01-05", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Bebé", "es": "hijo", "nacimiento": "2026-05-12", "apoyo_para_estudiar": false, "problemas_de_desarrollo": false}
    ],
+   "pareja": ["Progenitor 1", "Progenitor 2"], "vivienda": "alquiler", "ingresos_iprem": [3, 4],
    "notas": []
   },
   "F5": {
    "lugar": {"comunidad": "Comunitat Valenciana", "provincia": "Valencia", "municipio": "Valencia"},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": [1, 1.5],
-   "miembros": [
-    {"quien": "Padre", "nacimiento": "1981-04-18", "situaciones": {}},
-    {"quien": "Madre", "nacimiento": "1982-10-30", "situaciones": {}},
-    {"quien": "Hija mayor", "nacimiento": "2009-01-09", "situaciones": {}},
-    {"quien": "Hijo menor", "nacimiento": "2011-06-22", "situaciones": {}}
+   "personas": [
+    {"quien": "Padre", "es": "progenitor", "nacimiento": "1981-04-18", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Madre", "es": "progenitor", "nacimiento": "1982-10-30", "dedicacion": ["no trabaja ni busca trabajo"]},
+    {"quien": "Hija mayor", "es": "hijo", "nacimiento": "2009-01-09", "dedicacion": ["estudia"], "nivel_de_estudios": "bachillerato", "apoyo_para_estudiar": false},
+    {"quien": "Hijo menor", "es": "hijo", "nacimiento": "2011-06-22", "apoyo_para_estudiar": false}
    ],
-   "notas": ["Los hijos no llevan «estudiante», porque familias.md no lo marca. Por eso la beca general (E5) no sale: se deja como fallo, porque la parte 3 del H6 decide si a los menores se les exige marcarlo."]
+   "pareja": ["Padre", "Madre"], "vivienda": "alquiler", "ingresos_iprem": [1, 1.5],
+   "complementarias": {"meses_de_residencia": {"estado": 60}},
+   "notas": ["Madre: familias.md dice que no trabaja, no que esté en paro."]
   },
   "F6": {
    "lugar": {"comunidad": "Galicia", "provincia": "A Coruña", "municipio": "A Coruña"},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": null,
-   "miembros": [
-    {"quien": "Joven", "nacimiento": "2002-02-14", "situaciones": {"estudiante": true}}
+   "personas": [
+    {"quien": "Joven", "es": "adulto", "nacimiento": "2002-02-14", "dedicacion": ["estudia", "trabaja por cuenta ajena"], "nivel_de_estudios": "universidad", "apoyo_para_estudiar": false}
    ],
+   "vivienda": "alquiler", "ingresos_iprem": null,
    "notas": ["Ingresos: familias.md no los da."]
   },
   "F7": {
    "lugar": {"comunidad": "Aragón", "provincia": "Zaragoza", "municipio": "Zaragoza"},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": null,
-   "miembros": [
-    {"quien": "Él", "nacimiento": "1970-12-02", "situaciones": {"desempleo": true}},
-    {"quien": "Ella", "nacimiento": "1973-08-17", "situaciones": {}},
-    {"quien": "Madre de él", "nacimiento": "1942-03-25", "situaciones": {"dependencia": 3}}
+   "personas": [
+    {"quien": "Él", "es": "adulto", "nacimiento": "1970-12-02", "dedicacion": ["en paro"]},
+    {"quien": "Ella", "es": "adulto", "nacimiento": "1973-08-17", "dedicacion": ["cuida a un familiar"]},
+    {"quien": "Madre de él", "es": "madre o padre de un adulto", "nacimiento": "1942-03-25", "dedicacion": ["pensionista"], "dependencia": 3, "la_cuida_su_familia": true}
    ],
-   "notas": ["Ella no lleva «desempleo»: familias.md dice que no trabaja porque cuida, no que esté en paro.", "Ingresos: familias.md no los da."]
+   "pareja": ["Él", "Ella"], "cuida_a_un_familiar": true, "vivienda": "propiedad", "ingresos_iprem": null,
+   "notas": ["Ella no está «en paro»: familias.md dice que no trabaja porque cuida.", "Ingresos: familias.md no los da."]
   },
   "F8": {
    "lugar": {"comunidad": "Canarias", "provincia": "Las Palmas", "municipio": "Las Palmas de Gran Canaria"},
-   "tipo_familia": "monoparental", "acogimiento": false, "ingresos_iprem": [0, 1],
-   "miembros": [
-    {"quien": "Madre", "nacimiento": "1988-05-11", "situaciones": {"violencia de género": true, "desempleo": true}},
-    {"quien": "Hija pequeña", "nacimiento": "2023-09-19", "situaciones": {}},
-    {"quien": "Hijo mayor", "nacimiento": "2018-12-07", "situaciones": {}}
+   "personas": [
+    {"quien": "Madre", "es": "progenitor", "nacimiento": "1988-05-11", "dedicacion": ["en paro"]},
+    {"quien": "Hija pequeña", "es": "hijo", "nacimiento": "2023-09-19", "apoyo_para_estudiar": false, "problemas_de_desarrollo": false},
+    {"quien": "Hijo mayor", "es": "hijo", "nacimiento": "2018-12-07", "apoyo_para_estudiar": false}
    ],
-   "notas": ["Monoparental: familias.md no lo dice con esa palabra, pero es una mujer sola con dos hijos y F8.md la trata así (E1 y E6).", "«Desempleo»: familias.md dice «sin empleo» y F8.md espera el subsidio por desempleo (E3)."]
+   "vivienda": "alquiler", "ingresos_iprem": [0, 1],
+   "notas": ["La violencia de género no se pregunta: las ayudas que abre están en la línea siempre visible.", "«En paro»: familias.md dice «sin empleo» y F8.md espera el subsidio por desempleo (E8)."]
   },
   "F9": {
    "lugar": {"comunidad": "País Vasco", "provincia": "Bizkaia", "municipio": "Bilbao"},
-   "tipo_familia": "normal", "acogimiento": false, "ingresos_iprem": [4, 4],
-   "miembros": [
-    {"quien": "Progenitor 1", "nacimiento": "1981-01-30", "situaciones": {}},
-    {"quien": "Progenitor 2", "nacimiento": "1982-06-06", "situaciones": {}},
-    {"quien": "Hijo mayor", "nacimiento": "2012-11-21", "situaciones": {}},
-    {"quien": "Hijo menor", "nacimiento": "2016-04-15", "situaciones": {}}
+   "personas": [
+    {"quien": "Progenitor 1", "es": "progenitor", "nacimiento": "1981-01-30", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Progenitor 2", "es": "progenitor", "nacimiento": "1982-06-06", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Hijo mayor", "es": "hijo", "nacimiento": "2012-11-21", "apoyo_para_estudiar": false},
+    {"quien": "Hijo menor", "es": "hijo", "nacimiento": "2016-04-15", "apoyo_para_estudiar": false}
    ],
+   "pareja": ["Progenitor 1", "Progenitor 2"], "vivienda": "propiedad", "ingresos_iprem": [4, 4],
    "notas": []
   },
   "F10": {
-   "lugar": {"comunidad": "Andalucía", "provincia": "Jaén", "municipio": null},
-   "tipo_familia": "normal", "acogimiento": true, "ingresos_iprem": [2, 2],
-   "miembros": [
-    {"quien": "Progenitor 1", "nacimiento": "1976-03-03", "situaciones": {}},
-    {"quien": "Progenitor 2", "nacimiento": "1978-09-27", "situaciones": {}},
-    {"quien": "Menor en acogimiento", "nacimiento": "2017-07-16", "situaciones": {}}
+   "lugar": {"comunidad": "Andalucía", "provincia": "Jaén", "municipio": null, "habitantes": 5000},
+   "personas": [
+    {"quien": "Progenitor 1", "es": "progenitor", "nacimiento": "1976-03-03", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Progenitor 2", "es": "progenitor", "nacimiento": "1978-09-27", "dedicacion": ["trabaja por cuenta ajena"]},
+    {"quien": "Menor en acogimiento", "es": "menor acogido", "nacimiento": "2017-07-16", "llegada": {"forma": "acogimiento permanente", "fecha": "2022"}, "tipo_de_acogimiento": "familia ajena", "apoyo_para_estudiar": false}
    ],
-   "notas": ["Pueblo de unos 5.000 habitantes."]
+   "pareja": ["Progenitor 1", "Progenitor 2"], "vivienda": "propiedad", "ingresos_iprem": [2, 2],
+   "notas": ["Progenitor 1 y 2 son las personas acogedoras: se llaman así en familias.md."]
   }
  }
 }

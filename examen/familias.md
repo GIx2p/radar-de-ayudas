@@ -35,6 +35,16 @@ Cambian qué ayudas corresponden a cada familia.
 | F9 | Los dos trabajan por cuenta ajena | En propiedad, con hipoteca | Española |
 | F10 | Los dos trabajan por cuenta ajena | En propiedad, sin hipoteca | Española |
 
+## Respuestas a las preguntas complementarias
+
+Decididas por Gigi el 2027-01-01, al pasar el banco de pruebas al perfil nuevo. En las preguntas complementarias, lo que no está en este documento es un «no lo sé», que no descarta ninguna ayuda.
+
+| # | Respuesta |
+| --- | --- |
+| F3 | No se sabe quién cuida de ella |
+| F5 | La hija de 17 años estudia bachillerato |
+| F2, F4, F5, F6, F8 y F10 | Ni los hijos ni el joven de la F6 necesitan apoyo especial para estudiar, ni tienen problemas de desarrollo |
+
 ## Fechas de nacimiento
 
 Las edades de las tablas anteriores son las que resultan de estas fechas a 1 de octubre de 2026.
