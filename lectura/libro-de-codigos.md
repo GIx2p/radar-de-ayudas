@@ -54,7 +54,7 @@ Datos que piden las fichas y el perfil no recoge. Hasta que el H6 decida, no exc
 | Cobro de prestaciones o pensiones: su tipo, su cuantía y si se han pedido | M03 (fila 1: pensión de incapacidad permanente o de clases pasivas, vía alternativa), M10 (pensionista), M13 (fila 15), M17 (prestación agotada), M21 (fila 1), M30 (filas 8 y 19), M15 (fila 6), M43 (fila 8: haber pedido la prestación por hijo a cargo) |
 | Cobro del ingreso mínimo vital y su cuantía | M30 (fila 9), M35 (fila 1: cobrar el ingreso mínimo vital o la ayuda para la infancia, y por debajo de un mínimo) |
 | Inscripción como demandante de empleo y su antigüedad | M17 (fila 8), M31 (fila 3) |
-| Vivienda: alquiler, propiedad, hipoteca | M04 (filas 3, 7 y 11), M09 (fila 6), M25 (fila 2), M47 (fila 1), M12 (fila 8, deuda hipotecaria), M36 (fila 2: alquiler) |
+| Vivienda: alquiler, propiedad, hipoteca | M04 (filas 3, 7 y 11), M09 (fila 6), M25 (fila 2), M47 (fila 1), M12 (fila 8, deuda hipotecaria), M36 (fila 2: alquiler; fila 5: no tener otra vivienda en propiedad o usufructo) |
 | Adopción o guarda con fines de adopción, y su fecha | M06 (fila 2), M08 (fila 1), M18 (fila 1), M24 (fila 2), M28 (fila 2), M42 (fila 1) |
 | Tipo de acogimiento (familia ajena o extensa; permanente o no) | M38 (fila 1: tutelados o en guarda de la Generalitat, en familia ajena), M42 (fila 1: acogimiento familiar permanente) |
 | Gestación | M42 (fila 1: semana 21 o posterior de gestación, vía alternativa), M18 (la madre biológica puede anticipar el descanso hasta cuatro semanas antes de la fecha previsible del parto) |
