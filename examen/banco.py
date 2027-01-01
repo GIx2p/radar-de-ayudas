@@ -31,9 +31,8 @@ CON_GRADO = {'discapacidad', 'dependencia'}
 DE_LA_PERSONA = CON_GRADO | {'desempleo', 'estudiante', 'violencia de género', 'salud', 'orfandad', 'terrorismo'}
 
 # Fichas que el examen descarta por su nombre: {familia: {ficha: texto de la fila de «Descartadas»}}.
-# En la F1 no está la M14: el examen la descarta y la espera a la vez, y se cuenta como esperada (emparejamiento.json).
 DESCARTADAS = {
-    'F1': {'M13': 'Ingreso Mínimo Vital y complemento de ayuda para la infancia'},
+    'F1': {'M13': 'Ingreso Mínimo Vital'},
     'F2': {'M21': 'Deducciones del IRPF por maternidad, por familia numerosa', 'M27': 'Permisos y reducciones de jornada',
            'M28': 'Permisos y reducciones de jornada'},
     'F3': {'M13': 'Ingreso Mínimo Vital', 'M19': 'Prestación económica para cuidados en el entorno familiar'},
