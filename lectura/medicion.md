@@ -205,3 +205,11 @@ Lo pide el cierre del H5 (`PROYECTO.md`, sección 8, decisión del 2026-12-11).
 - **Coste:** las 15 lecturas gastaron unos 1,46 millones de tokens, unos 97.000 por ficha (lo dice Claude Code al terminar cada subagente; en la primera medición fueron unos 111.000).
 - **Los 15 lectores dicen que leyeron entera su norma.**
 - **Observación menor, que no se puntúa:** en la M06, la fecha del plazo que da el lector no es la última (el 30-11-2026, según la ficha), aunque el texto del plazo sí trae los dos casos.
+
+### Corrección de la etiqueta `salud` (versión 4.1, 2027-01-01)
+
+Con la orden de Gigi, la etiqueta `salud` de las instrucciones se dejó solo para "una enfermedad grave", y se añadió que los trastornos y las necesidades educativas sin certificado de discapacidad no están en el perfil. Se volvió a lanzar el lector Sonnet solo con la M02, con la misma norma; gastó unos 114.000 tokens.
+
+- **Resultado:** ya no usa `salud`. El programa sigue contando 3 «esconde», pero **ninguno es un error real**. Dos son los discutibles de siempre: exige ser estudiante en todas las vías y no saca la vía de la edad (menor de edad). El tercero es nuevo y también discutible: en las vías de los trastornos graves y del TEA, el lector pide "Tener cumplidos dos años de edad a 31 de diciembre de 2025" (artículo 2.A.1), y la hoja no pone esa edad. La excepción para los menores de dos años vale solo "por razón de las características de la discapacidad", y el lector la aplica bien a la vía de la discapacidad.
+- **Las otras 14 fichas no cambian:** en la versión 4, la etiqueta `salud` solo salió en la M02 y en la M46, y en la M46 solo en `destacan`, que no filtra.
+- **Con la versión 4.1, las 15 fichas quedan sin errores reales**, con el mismo aviso de arriba: es un resultado optimista.

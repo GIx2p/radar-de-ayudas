@@ -1,6 +1,6 @@
 # Instrucciones del lector automático (H5)
 
-Base del lector del H7. Versión 4, de 2026-12-15, para medir el acierto (`METODO.md`, sección 7, punto 5).
+Base del lector del H7. Versión 4.1, de 2027-01-01 (la 4, de 2026-12-15, con la etiqueta `salud` corregida), para medir el acierto (`METODO.md`, sección 7, punto 5).
 
 ## Qué tienes que hacer
 
@@ -14,7 +14,7 @@ Vas a leer el texto de una norma española que regula una ayuda para familias (u
 - Del hogar: tipo de familia (normal, numerosa general, numerosa especial, monoparental), si tiene algún menor en acogimiento, número de miembros, ingresos comparados con el IPREM y si tiene empleados del hogar.
 - De cada miembro del hogar: fecha de nacimiento y situaciones: discapacidad (con su grado), dependencia (con su grado), salud, estudiante, desempleo, autónomo, mujer, violencia de género, orfandad, terrorismo.
 
-Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años de residencia, parentescos, adopción, embarazo, pensiones y prestaciones que se cobran, rentas de cada persona, patrimonio...) **no está en el perfil**. Tampoco están las personas que no viven en el hogar.
+Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años de residencia, parentescos, adopción, embarazo, pensiones y prestaciones que se cobran, trastornos y necesidades educativas sin certificado de discapacidad, rentas de cada persona, patrimonio...) **no está en el perfil**. Tampoco están las personas que no viven en el hogar.
 
 ## Reglas
 
@@ -67,7 +67,7 @@ Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años d
 | `estudiante` | Algún miembro que estudia | `estudiante` |
 | `empleados del hogar` | El hogar tiene contratada a una persona empleada de hogar | `tiene empleado o empleada del hogar` |
 | `violencia de género` | Alguna mujer del hogar víctima de violencia de género | `violencia de género` |
-| `salud` | Algún miembro con una enfermedad grave o con alteraciones en el desarrollo | `salud`, o la situación con las palabras de la norma |
+| `salud` | Algún miembro con una enfermedad grave. No incluye los trastornos ni las necesidades educativas (por ejemplo, el trastorno del espectro autista, el TDAH o las altas capacidades): no están en el perfil y van a `huecos` | `salud`, o la enfermedad con las palabras de la norma |
 | `orfandad` | Algún miembro huérfano de padre y madre | `huérfano absoluto` |
 | `terrorismo` | Algún miembro víctima de terrorismo | `víctima de terrorismo` |
 | `ingresos` | Solo en `modificadores`: los ingresos cambian el importe | `tramos de importe` o lo que cambie |
