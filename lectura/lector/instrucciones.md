@@ -1,6 +1,6 @@
 # Instrucciones del lector automático (H5)
 
-Base del lector del H7. Versión 4.1, de 2027-01-01 (la 4, de 2026-12-15, con la etiqueta `salud` corregida), para medir el acierto (`METODO.md`, sección 7, punto 5).
+Base del lector del H7. Versión 4.2, de 2027-01-01 (la 4, de 2026-12-15, con las etiquetas `salud` y `empleados del hogar`, la edad en la declaración de la renta y los impuestos forales corregidos), para medir el acierto (`METODO.md`, sección 7, punto 5).
 
 ## Qué tienes que hacer
 
@@ -29,6 +29,7 @@ Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años d
    - Si la edad vale "en algún momento" de un periodo, o la norma no dice en qué fecha se mide, tómala en la fecha que deje pasar a más y escríbela como fecha de nacimiento: `nacido el AAAA-MM-DD o después`.
    - Si la norma no fija una edad pero nombra un ciclo, un curso o un grupo de edad, saca la edad del propio ciclo o grupo y tómala por arriba, para no esconder a un niño que ya ha cumplido la edad final del grupo durante el curso: un grupo "de 1 a 2 años" es `menor de 3 años`. Dilo en `dudas` como interpretación.
    - Las prórrogas que solo valen para quien ya cobra la ayuda (por ejemplo, las que van entre las causas de cese) no amplían la edad para pedirla.
+   - En los beneficios fiscales que se aplican en la declaración, pon en `fecha` "31 de diciembre del año en curso o del anterior": en primavera se declara el año anterior.
 7. **Nacimientos, adopciones y acogimientos con fecha.** Si la ayuda depende de un hecho con fecha que el perfil puede aproximar con la fecha de nacimiento de un miembro (un nacimiento en un periodo, tener hijos de cierta edad), ponlo como `edad` (`nacido entre…` o `menor de X años`) y, si es el caso, `acogimiento`; no lo mandes a `huecos`. La adopción no está en el perfil:
    - Si la norma dice que el adoptado es un menor o un niño, toma su edad por arriba: pudo tener hasta 17 años el primer día del periodo. Escribe `nacido el AAAA-MM-DD o después` con la fecha de 18 años antes del primer día del periodo, más un día (si el periodo empieza el 2026-01-01, `nacido el 2008-01-02 o después`). Los nacidos en el periodo van a `destacan`.
    - Si la norma pone una edad al adoptado o acogido (por ejemplo, "de hasta X años" en el año de la convocatoria), usa esa edad, tomada por arriba en todo el periodo, como fecha de nacimiento.
@@ -49,7 +50,7 @@ Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años d
     - `por cada hecho`: se pide en un plazo que se cuenta desde un hecho (un nacimiento, una resolución, un retorno). Copia en `texto` el hecho que lo activa con las palabras de la norma ("desde el día siguiente al del nacimiento", no "desde el nacimiento").
     - `mientras quede crédito`: la norma reparte por orden de presentación o de entrada hasta agotar el crédito, o cierra el plazo cuando se agota. Va además del otro tipo.
     - `en la declaración del ejercicio`: beneficios fiscales que se aplican en la declaración del impuesto.
-12. **Cómo se obtiene.** Es `concurrencia competitiva` solo si la norma compara las solicitudes entre sí para repartir (baremo, puntuación, orden de prelación por puntos). Si concede a todo el que cumple, es `por derecho`, aunque lo llame "concesión directa", "concurrencia no competitiva", "mera concurrencia de requisitos" o "derecho subjetivo", o reparta por orden de presentación hasta agotar el crédito (esto último va además en `plazo` como `mientras quede crédito`). Si el texto dice una cosa en un sitio y otra en otro, dilo en `dudas`.
+12. **Cómo se obtiene.** Es `concurrencia competitiva` solo si la norma compara las solicitudes entre sí para repartir (baremo, puntuación, orden de prelación por puntos). Si concede a todo el que cumple, es `por derecho`, aunque lo llame "concesión directa", "concurrencia no competitiva", "mera concurrencia de requisitos" o "derecho subjetivo", o reparta por orden de presentación hasta agotar el crédito (esto último va además en `plazo` como `mientras quede crédito`). Si el texto dice una cosa en un sitio y otra en otro, dilo en `dudas`. En los impuestos forales, `quien_la_da` es `comunidad autónoma`.
 13. **Palabras de la norma.** Usa su vocabulario y copia las cifras como vienen, con su año. Las etiquetas de este fichero (`por derecho`, `permanente`, `hasta fecha`...) son categorías del catálogo, no palabras de la norma.
 14. **Ni más ni menos.** No inventes condiciones ni las quites. Si dos partes del texto fijan una misma medida o un mismo momento de forma distinta, cópialas las dos y dilo en `dudas`. Si no estás seguro de algo, dilo en `dudas`.
 
@@ -65,9 +66,9 @@ Todo lo demás (trabajo, vivienda, títulos, resoluciones, nacionalidad, años d
 | `acogimiento` | El hogar tiene un menor en acogimiento (el perfil no dice de qué tipo: el tipo va a `huecos`) | `acogimiento` |
 | `desempleo` | Algún miembro en paro | `desempleo` |
 | `estudiante` | Algún miembro que estudia | `estudiante` |
-| `empleados del hogar` | El hogar tiene contratada a una persona empleada de hogar | `tiene empleado o empleada del hogar` |
+| `empleados del hogar` | El hogar tiene contratada a una persona empleada de hogar. Si la ayuda es por contratarla, no va en `vias`, sino en `destacan`: también interesa a quien piensa contratar | `tiene empleado o empleada del hogar` |
 | `violencia de género` | Alguna mujer del hogar víctima de violencia de género | `violencia de género` |
-| `salud` | Algún miembro con una enfermedad grave. No incluye los trastornos ni las necesidades educativas (por ejemplo, el trastorno del espectro autista, el TDAH o las altas capacidades): no están en el perfil y van a `huecos` | `salud`, o la enfermedad con las palabras de la norma |
+| `salud` | Algún miembro con una enfermedad grave, o con lo que la norma llama "alteraciones en el desarrollo" o "riesgo de discapacidad". No incluye los trastornos ni las necesidades educativas que la norma nombra de otra forma (por ejemplo, el trastorno del espectro autista, el TDAH o las altas capacidades): no están en el perfil y van a `huecos` | `salud`, o la enfermedad o la situación con las palabras de la norma |
 | `orfandad` | Algún miembro huérfano de padre y madre | `huérfano absoluto` |
 | `terrorismo` | Algún miembro víctima de terrorismo | `víctima de terrorismo` |
 | `ingresos` | Solo en `modificadores`: los ingresos cambian el importe | `tramos de importe` o lo que cambie |

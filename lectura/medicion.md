@@ -2,7 +2,7 @@
 
 Primera medición, el 2026-12-04; la segunda, con las instrucciones en su versión 4, está al final («Segunda medición»). Método en `METODO.md`, sección 7, punto 5. Un lector automático lee de una sola vez la norma de cada ficha cerrada, sin ver la ficha, y saca el filtro preliminar con las etiquetas del libro de códigos, el importe, el plazo y el territorio. Después `lector/comparar.py` lo compara con la hoja de respuestas (`lector/respuestas.json`, sacada de la parte 5 del libro de códigos) y Claude revisa a mano cada caso grave.
 
-- **Instrucciones del lector:** `lector/instrucciones.md`, versión 3 (hoy el fichero tiene la versión 4, la de la segunda medición).
+- **Instrucciones del lector:** `lector/instrucciones.md`, versión 3 (las versiones siguientes están en «Segunda medición»).
 - **Modelos:** Claude Haiku (el más barato) y Claude Sonnet (el intermedio), como subagentes de Claude Code con la suscripción de Gigi, uno por ficha. Cada subagente solo leía las instrucciones, el nombre de la ayuda y el texto de la norma: ni las fichas, ni la hoja de respuestas, ni internet.
 - **Fichas medidas:** 27 de las 28 de la primera muestra. **La M03 queda fuera:** la página del boletín de Cataluña (DOGC) carga el texto con JavaScript y no se pudo bajar el texto completo de la norma para dárselo al lector.
 
@@ -81,7 +81,7 @@ Primera medición, el 2026-12-04; la segunda, con las instrucciones en su versi�
 ## Los casos graves, uno a uno
 
 **Esconde:**
-- **M26, deducción por descendientes de Bizkaia (los dos modelos; error real).** La hoja tiene cuatro vías: descendiente de 30 años o menos, o con discapacidad, o en dependencia (a cualquier edad), o en acogimiento. Haiku solo saca la de la edad; Sonnet, la edad y el acogimiento. A una familia con un hijo de más de 30 años con discapacidad se le escondería la deducción.
+- **M26, deducción por descendientes de Bizkaia (los dos modelos; error real).** La hoja tiene cuatro vías: descendiente de 30 años o menos, o con discapacidad, o en dependencia (a cualquier edad), o en acogimiento. Haiku solo saca la de la edad; Sonnet, la edad y el acogimiento. A una familia con un hijo de más de 30 años con discapacidad se le escondería la deducción. *Nota del 2027-01-01:* las vías de la discapacidad y de la dependencia están en el artículo 82, que no se les dio a los lectores; esas dos omisiones, en los dos modelos, vienen del texto de entrada y no solo del lector. Sin contarlas, Sonnet sigue escondiendo menos que Haiku.
 - **M27, reducción de jornada (Haiku; error real).** Haiku liga la enfermedad grave del menor a límites de edad y la dependencia solo al grado III con enfermedad. Se esconden las vías de la dependencia en cualquier grado (cuidado de un familiar) y de la enfermedad grave sin más. Sonnet la saca bien.
 - **M24, deducción por nacimiento o adopción de Cataluña (Sonnet; error real).** Sonnet pone "menor de 1 año", y la hoja, nacido en el año en curso o el anterior, porque la deducción se aplica en la declaración del año siguiente. A una familia que hace la declaración con un hijo que ya ha cumplido un año se le escondería.
 - **M02, alumnado con necesidad específica de apoyo educativo (los dos modelos; discutible).** Los dos lectores exigen ser estudiante en todas las vías. La norma exige estar escolarizado, así que la lectura es defendible, pero la hoja no lo exige porque el perfil puede no tener marcada esa situación. Se decide en el H6.
@@ -175,7 +175,7 @@ Lo pide el cierre del H5 (`PROYECTO.md`, sección 8, decisión del 2026-12-11).
 | Esconde, discutible | 3 (M02: 2; M26: 1) |
 | De más | 0 |
 | Plazo, no es error | 1 (M50) |
-| Tipo, discutible | 1 (M48) |
+| Tipo, probable error de la hoja | 1 (M48) |
 
 **Fichas sin ningún error real:** 14 de 15, todas menos la M02. Las 9 de la segunda muestra salen sin errores reales.
 
@@ -183,7 +183,7 @@ Lo pide el cierre del H5 (`PROYECTO.md`, sección 8, decisión del 2026-12-11).
 
 - **M02, alumnado con necesidad específica de apoyo educativo.** Dos de los tres casos son los mismos discutibles de la primera medición: el lector exige ser estudiante en todas las vías, porque la norma exige estar escolarizado, y no saca la vía de la edad (menor de edad) que la hoja pone por los grupos que el perfil no recoge. El tercero es un **error real nuevo, causado por la versión 4**: el lector pone el trastorno del espectro autista y los trastornos graves de conducta o de la comunicación en la etiqueta `salud`, "como interpretación". La versión 4 define `salud` como "Algún miembro con una enfermedad grave o con alteraciones en el desarrollo", y eso lo invita. El libro de códigos los tiene como hueco («necesidades educativas sin certificado de discapacidad»): con la regla 3, esas vías se quedarían en `estudiante`. En cambio, la vía de las altas capacidades con `6 años o más` sí sale de la norma: "Tener cumplidos seis años de edad a 31 de diciembre de 2026" (artículo 3.2).
 - **M26, deducción por descendientes de Bizkaia.** Faltan dos de las cuatro vías. La de la **dependencia** no se puede sacar del texto que se le dio: el artículo 79.3.a remite a "la deducción contemplada en el artículo 82", y el texto dado al lector no trae ese artículo. El lector supuso discapacidad de cualquier grado y lo dijo en sus dudas. La del **acogimiento** sí está en el texto (artículo 79.6: se asimilan a los descendientes las personas vinculadas "por razón de tutela o acogimiento") y el lector no la saca. Es discutible, porque un menor acogido pasa igualmente por la vía de la edad (30 años o menos). El límite de rentas del descendiente, que en la primera medición se contó mal, ahora va bien a huecos.
-- **M48, Ayudas Económicas Familiares de Sevilla (discutible).** El lector dice `prestación` y la hoja, `subvención`. El propio acuerdo recuerda que la orden andaluza define estas ayudas "como prestación del Sistema Público de Servicios Sociales de Andalucía", así que la lectura tiene apoyo en la norma. La ficha la trata como subvención, por la convocatoria. Además, el lector marca como duda que las normas reparten por baremo y el extracto dice que no hay concurrencia competitiva; en esta ficha ese dato no puntúa.
+- **M48, Ayudas Económicas Familiares de Sevilla (probable error de la hoja).** El lector dice `prestación` y la hoja, `subvención`. El propio acuerdo recuerda que la orden andaluza define estas ayudas "como prestación del Sistema Público de Servicios Sociales de Andalucía", así que la lectura tiene apoyo en la norma. La ficha la trata como subvención, por la convocatoria; pero el libro de códigos dice que manda la naturaleza legal, y en un caso igual, la M12, puso prestación. Se decide en el H7. Además, el lector marca como duda que las normas reparten por baremo y el extracto dice que no hay concurrencia competitiva; en esta ficha ese dato no puntúa.
 - **M50, escoles bressol de Barcelona (no es error).** El lector pone el plazo como `por cada hecho` ("Con la signatura del full de matrícula", una vez por curso). La hoja acepta `permanente`, `matrícula` o `cada curso`, pero `matrícula` y `cada curso` no son tipos de la versión 4. El contenido es el mismo.
 
 ### Comparación con la primera medición (las 6 fichas de control)
@@ -195,21 +195,41 @@ Lo pide el cierre del H5 (`PROYECTO.md`, sección 8, decisión del 2026-12-11).
 | M05 | Cómo se obtiene, error | Sin errores |
 | M06 | De más 1 (una vía «menor de 18 años» que la norma no da) | Sin errores |
 | M24 | Esconde 1, error real («menor de 1 año») | Sin errores (sale a todos los de Cataluña) |
-| M26 | Esconde 2, error real; ingresos, discutible | Esconde 2: 1 por la norma que se dio al lector y 1 discutible; ingresos, bien |
+| M26 | Esconde 2, contados como error real (por el artículo 82, que tampoco se dio); ingresos, discutible | Esconde 2: 1 por la norma que se dio al lector y 1 discutible; ingresos, bien |
 
 ### Qué se concluye
 
 - **Se corrigen los fallos que tenían regla nueva:** cómo se obtiene (M04 y M05), la vía que la norma no da (M06), la adopción sin edad (M24) y las rentas del descendiente (M26).
 - **Queda un error real, y lo causa la versión 4:** la definición de `salud`, que lleva al lector a poner en esa etiqueta condiciones que el perfil no recoge.
 - **La M26 enseña un límite de la entrada:** si la norma remite a otro artículo que cambia quién tiene derecho, el lector necesita también ese artículo. En el H7 hay que dárselo (regla R1).
-- **Coste:** las 15 lecturas gastaron unos 1,46 millones de tokens, unos 97.000 por ficha (lo dice Claude Code al terminar cada subagente; en la primera medición fueron unos 111.000).
-- **Los 15 lectores dicen que leyeron entera su norma.**
+- **Coste:** las 15 lecturas gastaron unos 1,46 millones de tokens, unos 97.000 por ficha (lo dice Claude Code al terminar cada subagente; en la primera medición fueron unos 111.000). No es el tamaño de la norma: unos 58.000 los carga Claude Code antes de leer nada. El resto, unos 39.000, son las instrucciones, la norma y la respuesta; la norma media tiene unos 25.000 (estimación).
+- **Los 15 lectores dicen que leyeron entero el texto que se les dio.** El de la M46 no es el decreto completo: trae los artículos 1 a 3 y 25 a 36 y las disposiciones, los que usa la ficha.
 - **Observación menor, que no se puntúa:** en la M06, la fecha del plazo que da el lector no es la última (el 30-11-2026, según la ficha), aunque el texto del plazo sí trae los dos casos.
 
 ### Corrección de la etiqueta `salud` (versión 4.1, 2027-01-01)
 
 Con la orden de Gigi, la etiqueta `salud` de las instrucciones se dejó solo para "una enfermedad grave", y se añadió que los trastornos y las necesidades educativas sin certificado de discapacidad no están en el perfil. Se volvió a lanzar el lector Sonnet solo con la M02, con la misma norma; gastó unos 114.000 tokens.
 
-- **Resultado:** ya no usa `salud`. El programa sigue contando 3 «esconde», pero **ninguno es un error real**. Dos son los discutibles de siempre: exige ser estudiante en todas las vías y no saca la vía de la edad (menor de edad). El tercero es nuevo y también discutible: en las vías de los trastornos graves y del TEA, el lector pide "Tener cumplidos dos años de edad a 31 de diciembre de 2025" (artículo 2.A.1), y la hoja no pone esa edad. La excepción para los menores de dos años vale solo "por razón de las características de la discapacidad", y el lector la aplica bien a la vía de la discapacidad.
-- **Las otras 14 fichas no cambian:** en la versión 4, la etiqueta `salud` solo salió en la M02 y en la M46, y en la M46 solo en `destacan`, que no filtra.
-- **Con la versión 4.1, las 15 fichas quedan sin errores reales**, con el mismo aviso de arriba: es un resultado optimista.
+- **Resultado:** ya no usa `salud`. El programa sigue contando 3 «esconde», pero **ninguno es un error real**. Dos son los discutibles de siempre: exige ser estudiante en todas las vías y no saca la vía de la edad (menor de edad). El tercero es nuevo y no es un error del lector: en las vías de los trastornos graves y del TEA, el lector pide "Tener cumplidos dos años de edad a 31 de diciembre de 2025" (artículo 2.A.1), y la hoja no pone esa edad. La excepción para los menores de dos años vale solo "por razón de las características de la discapacidad", y el lector la aplica bien a la vía de la discapacidad.
+- **Alcance:** con la versión 4.1 solo se volvió a leer la M02, que queda sin errores reales. Las otras 14 se leyeron con la versión 4; no se ha comprobado que den lo mismo.
+- **Fallo de esta versión:** al corregir `salud` se quitaron también las «alteraciones en el desarrollo o riesgo de discapacidad», que el libro de códigos tiene en esa etiqueta (M46). Se arregla en la versión 4.2.
+
+### Versión 4.2 (2027-01-01)
+
+Al comparar las instrucciones enteras con el libro de códigos salieron, además de `salud`, otras diferencias. La versión 4.2 las corrige:
+- `salud` vuelve a incluir las alteraciones en el desarrollo y el riesgo de discapacidad, con las palabras de la norma, y sigue dejando fuera los trastornos y las necesidades educativas.
+- `empleados del hogar` destaca y no limita cuando la ayuda es por contratar (M45).
+- En la declaración de la renta, la edad cuenta a 31 de diciembre del año en curso o del anterior (M25).
+- En los impuestos forales, la da la comunidad autónoma (M26; este dato no lo mide `comparar.py` y no se ha vuelto a leer la ficha).
+
+Se lanzó Sonnet, en las mismas condiciones, con cuatro fichas: la M02, la M46, la M45 y la M25. Las dos últimas no se habían medido con la versión 4. Gastó unos 380.000 tokens.
+
+| Ficha | `comparar.py` | Después de revisarlo a mano |
+| --- | --- | --- |
+| M02 | Esconde 3 | Los mismos de la versión 4.1: 2 discutibles y 1 que no es error. El TEA y los trastornos graves van a `huecos` |
+| M25 | Esconde 1, de más 1 | No es error, es el formato: «hasta 35 años, incluidos», a 31 de diciembre del año en curso o del anterior, es la misma fecha de nacimiento de la hoja (1-1-1990 o después) |
+| M45 | Esconde 2, de más 2 | No es error, es el formato: «menor de 13» y «menor de 19 años» a 31 de diciembre del año anterior son las fechas de la hoja (1-1-2013 y 1-1-2007 o después). `empleados del hogar` va a `destacan` |
+| M46 | Sin fallos | `salud`, `discapacidad` y `dependencia` van a `destacan`, como en el libro |
+
+- **Resultado: ningún error real en las cuatro fichas.**
+- **Alcance:** entre las versiones 4 y 4.2 se han medido 17 fichas. Las otras 13 se leyeron solo con la versión 4. Sigue valiendo el aviso de arriba: es un resultado optimista.
