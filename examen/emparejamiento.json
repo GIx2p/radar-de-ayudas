@@ -1,0 +1,144 @@
+{
+ "_nota": "Qué ficha (lectura/fichas/Mxx.md) corresponde a cada una de las ayudas esperadas del examen (F1.md a F10.md). Aprobado por Gigi el 2027-01-01. n: número de la ayuda en el fichero de su familia. ayuda: nombre corto, solo para leerlo; el texto completo, el «Seguro» o «Podría» y la fuente están en el fichero de la familia. ficha: null si no tiene. detras_de: la ficha no sale hasta tener un reconocimiento previo, y se cuenta aparte si sale la ficha de ese reconocimiento. parecida: ficha que se parece pero no es la misma ayuda.",
+ "correcciones": {
+  "_nota": "Filtros que se leen de aquí y no de lectura/lector/respuestas.json, porque la hoja no recoge entero lo que dice el libro de códigos (parte 5). La hoja no se toca: es la de la medición del H5.",
+  "M21": {
+   "motivo": "El libro pide familia numerosa, o monoparental con dos o más miembros menores de 25 años o con discapacidad a cualquier edad. La hoja solo dice «monoparental».",
+   "vias": [
+    [{"e": "familia numerosa"}],
+    [{"e": "monoparental"}, {"e": "miembros", "minimo": 2, "alguna_de": [{"e": "edad", "max": 25}, {"e": "discapacidad", "min": 0}]}]
+   ]
+  }
+ },
+ "familias": {
+  "F1": [
+   {"n": "E1", "ayuda": "Asignación por hijo a cargo con discapacidad", "ficha": "M15"},
+   {"n": "E2", "ayuda": "Deducción por familia numerosa", "ficha": "M21"},
+   {"n": "E3", "ayuda": "Deducción por descendiente con discapacidad", "ficha": null},
+   {"n": "E4", "ayuda": "Mínimo por discapacidad del descendiente", "ficha": null},
+   {"n": "E5", "ayuda": "Deducción por maternidad y su incremento por guardería", "ficha": null},
+   {"n": "E6", "ayuda": "Descuento en el transporte para familias numerosas", "ficha": null},
+   {"n": "E7", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E8", "ayuda": "Ayudas para alumnado con necesidad específica de apoyo educativo", "ficha": "M02"},
+   {"n": "E9", "ayuda": "Reducción de jornada por guarda legal", "ficha": "M27"},
+   {"n": "E10", "ayuda": "Permiso parental", "ficha": "M28"},
+   {"n": "E11", "ayuda": "Ampliación de la reserva del puesto en la excedencia (familia numerosa)", "ficha": null},
+   {"n": "E12", "ayuda": "Reducción de las tasas educativas (familia numerosa)", "ficha": null},
+   {"n": "E13", "ayuda": "Convenio especial de la persona cuidadora no profesional", "ficha": null},
+   {"n": "E14", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14", "nota": "F1.md la tiene a la vez como «Podría» y en «Descartadas». Se cuenta como «Podría», porque esa fila trae el cálculo."},
+   {"n": "E15", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Atención temprana", "ficha": "M46", "nota": "La ficha solo cubre la valoración, que es la puerta de entrada, no la plaza."},
+   {"n": "C2", "ayuda": "Subvención por contratar a una persona empleada de hogar", "ficha": "M45"},
+   {"n": "C3", "ayuda": "Mínimos autonómicos del IRPF", "ficha": null},
+   {"n": "C4", "ayuda": "Deducción autonómica por gastos educativos", "ficha": null},
+   {"n": "C5", "ayuda": "Deducción autonómica por obtener el título de familia numerosa", "ficha": null},
+   {"n": "C6", "ayuda": "Deducción autonómica por la subida de los intereses de la hipoteca", "ficha": null},
+   {"n": "C7", "ayuda": "Deducción autonómica por nacimiento o adopción", "ficha": null, "parecida": "M24 (es la de Cataluña)"},
+   {"n": "C8", "ayuda": "Abono de transporte con descuento de familia numerosa", "ficha": null},
+   {"n": "C9", "ayuda": "Prestaciones del sistema de dependencia", "ficha": "M19", "detras_de": "M51", "nota": "El hijo no tiene reconocido ningún grado, así que la M19 no le sale; la M51 es el reconocimiento previo. La M19 solo cubre la prestación por cuidados en el entorno familiar, no los servicios."},
+   {"n": "A1", "ayuda": "Bonificación del IBI para familias numerosas", "ficha": "M47"}
+  ],
+  "F2": [
+   {"n": "E1", "ayuda": "Ingreso Mínimo Vital", "ficha": "M13"},
+   {"n": "E2", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E3", "ayuda": "Subsidio por desempleo", "ficha": "M17"},
+   {"n": "E4", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E5", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E6", "ayuda": "Reducción del IRPF por unidad familiar monoparental", "ficha": null},
+   {"n": "E7", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Renta Mínima de Inserción Social", "ficha": null, "parecida": "M35 (es un complemento para quien ya cobra el Ingreso Mínimo Vital o la ayuda para la infancia)"},
+   {"n": "C2", "ayuda": "Bonificación del comedor escolar y del aula matinal", "ficha": null},
+   {"n": "C3", "ayuda": "Ayuda al alquiler (especial vulnerabilidad, ingresos limitados y jóvenes)", "ficha": null, "parecida": "M36 (es otra línea: víctimas de violencia de género, personas desahuciadas, sin hogar y otras especialmente vulnerables)"},
+   {"n": "A1", "ayuda": "Ayudas Económicas Familiares", "ficha": "M48"},
+   {"n": "A2", "ayuda": "Ayudas complementarias a la intervención social (emergencia social)", "ficha": null},
+   {"n": "A3", "ayuda": "Tarjeta Solidaria de TUSSAM", "ficha": "M31"},
+   {"n": "A4", "ayuda": "Tarifa social del agua de EMASESA", "ficha": null}
+  ],
+  "F3": [
+   {"n": "E1", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E2", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E3", "ayuda": "Complemento de pensión para la reducción de la brecha de género", "ficha": null},
+   {"n": "C1", "ayuda": "Servicios del sistema de dependencia", "ficha": null},
+   {"n": "C2", "ayuda": "Prestación económica vinculada al servicio", "ficha": null},
+   {"n": "C3", "ayuda": "Teleasistencia", "ficha": null},
+   {"n": "D1", "ayuda": "Servicio de Ayuda a Domicilio", "ficha": null}
+  ],
+  "F4": [
+   {"n": "E1", "ayuda": "Prestación por nacimiento y cuidado de menor", "ficha": "M18"},
+   {"n": "E2", "ayuda": "Permiso por cuidado del lactante", "ficha": null},
+   {"n": "E3", "ayuda": "Permiso parental", "ficha": "M28"},
+   {"n": "E4", "ayuda": "Reducción de jornada por guarda legal", "ficha": "M27"},
+   {"n": "E5", "ayuda": "Excedencia por cuidado de hijo", "ficha": null},
+   {"n": "E6", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E7", "ayuda": "Deducción por maternidad", "ficha": null},
+   {"n": "E8", "ayuda": "Incremento de la deducción por maternidad por guardería", "ficha": null},
+   {"n": "E9", "ayuda": "Mínimo por descendiente", "ficha": null},
+   {"n": "E10", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Deducción autonómica por nacimiento", "ficha": "M24"},
+   {"n": "C2", "ayuda": "Subvención del alquiler para jóvenes", "ficha": null},
+   {"n": "C3", "ayuda": "Subvenciones para guarderías privadas", "ficha": null},
+   {"n": "A1", "ayuda": "Escoles bressol con precio según la renta", "ficha": "M50"}
+  ],
+  "F5": [
+   {"n": "E1", "ayuda": "Ingreso Mínimo Vital", "ficha": "M13"},
+   {"n": "E2", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E3", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E4", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E5", "ayuda": "Beca general del Ministerio de Educación", "ficha": "M01"},
+   {"n": "E6", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Renta Valenciana de Inclusión", "ficha": null},
+   {"n": "C2", "ayuda": "Xarxa Llibres", "ficha": null},
+   {"n": "C3", "ayuda": "Ayudas al alquiler de la Generalitat", "ficha": null},
+   {"n": "A1", "ayuda": "Prestaciones Económicas Individualizadas", "ficha": null}
+  ],
+  "F6": [
+   {"n": "E1", "ayuda": "Beca general del Ministerio de Educación", "ficha": "M01"},
+   {"n": "E2", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "C1", "ayuda": "Bono alquiler joven", "ficha": null, "parecida": "M04 (es la de Canarias)"},
+   {"n": "C2", "ayuda": "Deducción autonómica por alquiler para menores de 35 años", "ficha": "M25"}
+  ],
+  "F7": [
+   {"n": "E1", "ayuda": "Subsidio por desempleo para mayores de 52 años", "ficha": null, "parecida": "M17 (solo cubre el subsidio general)"},
+   {"n": "E2", "ayuda": "Convenio especial de la persona cuidadora no profesional", "ficha": null},
+   {"n": "E3", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E4", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E5", "ayuda": "Ingreso Mínimo Vital", "ficha": "M13"},
+   {"n": "E6", "ayuda": "Mínimo por ascendiente mayor de 75 años", "ficha": null},
+   {"n": "C1", "ayuda": "Servicios del sistema de dependencia", "ficha": null},
+   {"n": "C2", "ayuda": "Prestación económica para cuidados en el entorno familiar", "ficha": "M19"},
+   {"n": "C3", "ayuda": "Prestación económica vinculada al servicio", "ficha": null},
+   {"n": "C4", "ayuda": "Prestación Aragonesa Complementaria del Ingreso Mínimo Vital", "ficha": null}
+  ],
+  "F8": [
+   {"n": "E1", "ayuda": "Ingreso Mínimo Vital", "ficha": "M13"},
+   {"n": "E2", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E3", "ayuda": "Subsidio por desempleo para víctimas de violencia de género", "ficha": null, "parecida": "M17 (solo cubre el subsidio general)"},
+   {"n": "E4", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E5", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E6", "ayuda": "Reducción del IRPF por unidad familiar monoparental", "ficha": null},
+   {"n": "E7", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Ayuda económica del artículo 27 para víctimas de violencia de género", "ficha": null},
+   {"n": "C2", "ayuda": "Renta Canaria de Ciudadanía", "ficha": null},
+   {"n": "C3", "ayuda": "Comedor escolar con cuota reducida o gratuita", "ficha": null},
+   {"n": "C4", "ayuda": "Subvención directa para el alquiler", "ficha": null},
+   {"n": "A1", "ayuda": "Prestaciones de Especial Necesidad y de Emergencia Social", "ficha": null}
+  ],
+  "F9": [
+   {"n": "E1", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E2", "ayuda": "Reducción de jornada por guarda legal", "ficha": "M27"},
+   {"n": "E3", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "D1", "ayuda": "Deducción foral por descendientes", "ficha": "M26"},
+   {"n": "C1", "ayuda": "Ayuda del Gobierno Vasco por reducción de jornada", "ficha": null}
+  ],
+  "F10": [
+   {"n": "E1", "ayuda": "Complemento de ayuda para la infancia", "ficha": "M14"},
+   {"n": "E2", "ayuda": "Bono social eléctrico", "ficha": "M30"},
+   {"n": "E3", "ayuda": "Bono social térmico", "ficha": null},
+   {"n": "E4", "ayuda": "Reducción de jornada por guarda legal", "ficha": "M27"},
+   {"n": "E6", "ayuda": "Mínimo por descendiente", "ficha": null},
+   {"n": "E7", "ayuda": "Plan VEO", "ficha": "M20"},
+   {"n": "C1", "ayuda": "Prestación a las familias acogedoras", "ficha": null, "parecida": "M38 (es la de Cataluña)"},
+   {"n": "C2", "ayuda": "Bonificación del comedor escolar y del aula matinal", "ficha": null}
+  ]
+ }
+}
