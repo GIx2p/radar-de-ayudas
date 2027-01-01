@@ -202,3 +202,20 @@ No son por sí mismos una vía de acceso: cambian el importe, la duración o el 
 | Especial vulnerabilidad declarada por los servicios sociales | Duración (un año más) | M42 |
 | Discapacidad de un hijo para el límite de ingresos | Límite de ingresos (cuenta como dos) | M43 |
 | Menores de reciente desinstitucionalización o en reunificación familiar | Límite de ingresos y puntos | M48 |
+
+## 7. Temas
+
+Para qué sirve la ayuda, no quién la recibe. Solo se usan para filtrar la lista ya hecha, nunca en el primer filtro.
+
+| Tema | Qué incluye | Fichas |
+| --- | --- | --- |
+| Ingresos y necesidades básicas | Rentas, subsidios, emergencia social | M03, M12, M13, M14, M15, M17, M35, M38, M43, M48 |
+| Nacimiento y crianza | Nacimiento, guardería, conciliación, acogida | M05, M06, M07, M08, M14, M15, M18, M24, M27, M28, M38, M42, M43, M45, M46, M48, M50 |
+| Estudios y comedor escolar | Becas, libros, tasas, comedor | M01, M02 |
+| Vivienda | Alquiler, hipoteca, IBI | M04, M12, M25, M36, M47 |
+| Luz, agua y calefacción | Bonos sociales y suministros | M09, M12, M30 |
+| Salud | Gafas, podología, atención temprana | M10, M20, M46 |
+| Cuidados y ayuda a domicilio | Dependencia, teleasistencia, residencia, cuidadores | M19, M27, M45, M51 |
+| Trabajo, permisos y desempleo | Permisos, reducción de jornada, excedencias, subsidios | M05, M17, M18, M27, M28 |
+| Impuestos | IRPF e IBI, junto con el tema de lo que se paga | M21, M24, M25, M26, M47 |
+| Transporte | Abonos y descuentos | M31 |
