@@ -1,8 +1,8 @@
 # Medición del acierto del lector automático (H5)
 
-Medido el 2026-12-04 (método en `METODO.md`, sección 7, punto 5). Un lector automático lee de una sola vez la norma de cada ficha cerrada, sin ver la ficha, y saca el filtro preliminar con las etiquetas del libro de códigos, el importe, el plazo y el territorio. Después `lector/comparar.py` lo compara con la hoja de respuestas (`lector/respuestas.json`, sacada de la parte 5 del libro de códigos) y Claude revisa a mano cada caso grave.
+Primera medición, el 2026-12-04; la segunda, con las instrucciones en su versión 4, está al final («Segunda medición»). Método en `METODO.md`, sección 7, punto 5. Un lector automático lee de una sola vez la norma de cada ficha cerrada, sin ver la ficha, y saca el filtro preliminar con las etiquetas del libro de códigos, el importe, el plazo y el territorio. Después `lector/comparar.py` lo compara con la hoja de respuestas (`lector/respuestas.json`, sacada de la parte 5 del libro de códigos) y Claude revisa a mano cada caso grave.
 
-- **Instrucciones del lector:** `lector/instrucciones.md`, versión 3.
+- **Instrucciones del lector:** `lector/instrucciones.md`, versión 3 (hoy el fichero tiene la versión 4, la de la segunda medición).
 - **Modelos:** Claude Haiku (el más barato) y Claude Sonnet (el intermedio), como subagentes de Claude Code con la suscripción de Gigi, uno por ficha. Cada subagente solo leía las instrucciones, el nombre de la ayuda y el texto de la norma: ni las fichas, ni la hoja de respuestas, ni internet.
 - **Fichas medidas:** 27 de las 28 de la primera muestra. **La M03 queda fuera:** la página del boletín de Cataluña (DOGC) carga el texto con JavaScript y no se pudo bajar el texto completo de la norma para dárselo al lector.
 
@@ -142,3 +142,66 @@ Lo que encontró la revisión externa (ChatGPT) en la primera versión de cada f
 **De las fichas de octubre no hay informes de la versión 1 guardados:** M20, M24, M25, M26, M27, M28, M30, M31, M45 y M47 se rehicieron con las reglas nuevas y sus primeras revisiones no están en las conversaciones conservadas.
 
 **Lo que se ve:** las fichas largas (M13, M17, M18) traían muchas precisiones en la primera versión, casi todas de resúmenes que perdían una condición (regla R10). En las fichas cortas de convocatoria (M03, M05 a M10) la primera versión traía pocas o ninguna.
+
+## Segunda medición: instrucciones versión 4 (2027-01-01)
+
+Lo pide el cierre del H5 (`PROYECTO.md`, sección 8, decisión del 2026-12-11).
+
+- **Instrucciones del lector:** `lector/instrucciones.md`, versión 4, con el libro de códigos ampliado y lo aprendido en la segunda muestra y en el repaso final del filtro preliminar.
+- **Modelo:** solo Claude Sonnet, en las mismas condiciones que la primera medición: un subagente por ficha, que solo leía las instrucciones, el nombre de la ayuda y el texto de la norma.
+- **Fichas medidas:** las 9 de la segunda muestra (M35, M36, M38, M42, M43, M46, M48, M50 y M51) y, como control, las 6 en que Sonnet falló en la primera medición (M02, M04, M05, M06, M24 y M26), con la misma norma que entonces. La norma de la M46 se volvió a bajar del BOCM el 2026-12-12, porque no estaba guardada; coincide con los artículos pegados en sus dos prompts de revisión.
+- **Hoja de respuestas:** `lector/respuestas.json`, puesta al día el 2026-12-12 con el repaso final. En la M06 y la M24 la respuesta cambió desde la primera medición.
+- **Aviso:** las reglas nuevas salen de las revisiones de estas mismas fichas, así que el resultado es optimista: mide si el lector aplica las reglas, no cómo lee una norma que nadie ha revisado. Las instrucciones usan ejemplos genéricos, no los de las fichas. La prueba de verdad llegará en el H7.
+
+### Cuentas automáticas (`comparar.py`)
+
+| Cuenta | Sonnet, versión 4 (15 fichas) |
+| --- | --- |
+| Esconde | 5 (en 2 fichas: M02, 3; M26, 2) |
+| De más | 0 |
+| Territorio | 0 |
+| Importe | 0 |
+| Plazo | 1 (M50) |
+| Cómo se obtiene | 0 |
+| Tipo | 1 (M48) |
+| Ingresos (aparte) | 0 |
+
+### Después de revisar cada caso a mano
+
+| Cuenta | Sonnet, versión 4 |
+| --- | --- |
+| Esconde, error real | **1** (M02) |
+| Esconde, por la norma que se dio al lector | 1 (M26) |
+| Esconde, discutible | 3 (M02: 2; M26: 1) |
+| De más | 0 |
+| Plazo, no es error | 1 (M50) |
+| Tipo, discutible | 1 (M48) |
+
+**Fichas sin ningún error real:** 14 de 15, todas menos la M02. Las 9 de la segunda muestra salen sin errores reales.
+
+### Los casos, uno a uno
+
+- **M02, alumnado con necesidad específica de apoyo educativo.** Dos de los tres casos son los mismos discutibles de la primera medición: el lector exige ser estudiante en todas las vías, porque la norma exige estar escolarizado, y no saca la vía de la edad (menor de edad) que la hoja pone por los grupos que el perfil no recoge. El tercero es un **error real nuevo, causado por la versión 4**: el lector pone el trastorno del espectro autista y los trastornos graves de conducta o de la comunicación en la etiqueta `salud`, "como interpretación". La versión 4 define `salud` como "Algún miembro con una enfermedad grave o con alteraciones en el desarrollo", y eso lo invita. El libro de códigos los tiene como hueco («necesidades educativas sin certificado de discapacidad»): con la regla 3, esas vías se quedarían en `estudiante`. En cambio, la vía de las altas capacidades con `6 años o más` sí sale de la norma: "Tener cumplidos seis años de edad a 31 de diciembre de 2026" (artículo 3.2).
+- **M26, deducción por descendientes de Bizkaia.** Faltan dos de las cuatro vías. La de la **dependencia** no se puede sacar del texto que se le dio: el artículo 79.3.a remite a "la deducción contemplada en el artículo 82", y el texto dado al lector no trae ese artículo. El lector supuso discapacidad de cualquier grado y lo dijo en sus dudas. La del **acogimiento** sí está en el texto (artículo 79.6: se asimilan a los descendientes las personas vinculadas "por razón de tutela o acogimiento") y el lector no la saca. Es discutible, porque un menor acogido pasa igualmente por la vía de la edad (30 años o menos). El límite de rentas del descendiente, que en la primera medición se contó mal, ahora va bien a huecos.
+- **M48, Ayudas Económicas Familiares de Sevilla (discutible).** El lector dice `prestación` y la hoja, `subvención`. El propio acuerdo recuerda que la orden andaluza define estas ayudas "como prestación del Sistema Público de Servicios Sociales de Andalucía", así que la lectura tiene apoyo en la norma. La ficha la trata como subvención, por la convocatoria. Además, el lector marca como duda que las normas reparten por baremo y el extracto dice que no hay concurrencia competitiva; en esta ficha ese dato no puntúa.
+- **M50, escoles bressol de Barcelona (no es error).** El lector pone el plazo como `por cada hecho` ("Con la signatura del full de matrícula", una vez por curso). La hoja acepta `permanente`, `matrícula` o `cada curso`, pero `matrícula` y `cada curso` no son tipos de la versión 4. El contenido es el mismo.
+
+### Comparación con la primera medición (las 6 fichas de control)
+
+| Ficha | Sonnet, versión 3 (2026-12-04) | Sonnet, versión 4 |
+| --- | --- | --- |
+| M02 | Esconde 2, discutibles | Esconde 3: los 2 discutibles de entonces y 1 error real nuevo |
+| M04 | Cómo se obtiene, error | Sin errores |
+| M05 | Cómo se obtiene, error | Sin errores |
+| M06 | De más 1 (una vía «menor de 18 años» que la norma no da) | Sin errores |
+| M24 | Esconde 1, error real («menor de 1 año») | Sin errores (sale a todos los de Cataluña) |
+| M26 | Esconde 2, error real; ingresos, discutible | Esconde 2: 1 por la norma que se dio al lector y 1 discutible; ingresos, bien |
+
+### Qué se concluye
+
+- **Se corrigen los fallos que tenían regla nueva:** cómo se obtiene (M04 y M05), la vía que la norma no da (M06), la adopción sin edad (M24) y las rentas del descendiente (M26).
+- **Queda un error real, y lo causa la versión 4:** la definición de `salud`, que lleva al lector a poner en esa etiqueta condiciones que el perfil no recoge.
+- **La M26 enseña un límite de la entrada:** si la norma remite a otro artículo que cambia quién tiene derecho, el lector necesita también ese artículo. En el H7 hay que dárselo (regla R1).
+- **Coste:** las 15 lecturas gastaron unos 1,46 millones de tokens, unos 97.000 por ficha (lo dice Claude Code al terminar cada subagente; en la primera medición fueron unos 111.000).
+- **Los 15 lectores dicen que leyeron entera su norma.**
+- **Observación menor, que no se puntúa:** en la M06, la fecha del plazo que da el lector no es la última (el 30-11-2026, según la ficha), aunque el texto del plazo sí trae los dos casos.
