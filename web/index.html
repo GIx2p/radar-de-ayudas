@@ -30,8 +30,11 @@
         </div>
         <div class="campo">
           <label for="f-ayuntamiento">Ayuntamiento</label>
-          <input id="f-ayuntamiento" list="lista-municipios" placeholder="Escribe tu municipio…" autocomplete="off" />
-          <datalist id="lista-municipios"></datalist>
+          <div class="buscador">
+            <input id="f-ayuntamiento" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-municipios" aria-describedby="aviso-ayuntamiento" placeholder="Escribe y elige de la lista…" autocomplete="off" spellcheck="false" />
+            <ul id="lista-municipios" class="buscador-lista" role="listbox" aria-label="Ayuntamientos" hidden></ul>
+          </div>
+          <p id="aviso-ayuntamiento" class="buscador-aviso" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>

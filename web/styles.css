@@ -110,6 +110,21 @@ a { color: var(--acento-osc); }
 .ubicacion-campos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .8rem; margin-top: .6rem; }
 @media (max-width: 700px) { .ubicacion-campos { grid-template-columns: 1fr; } }
 
+/* Buscador de ayuntamiento: se escribe y se elige de la lista */
+.buscador { position: relative; }
+.buscador input { width: 100%; }
+.buscador-lista {
+  position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0;
+  max-height: 260px; overflow-y: auto; margin: 0; padding: .3rem; list-style: none;
+  background: #fff; border: 1px solid var(--borde); border-radius: 8px; box-shadow: var(--sombra);
+}
+.buscador-lista [role="option"] { padding: .5rem .6rem; border-radius: 6px; cursor: pointer; font-size: .95rem; }
+.buscador-lista [role="option"]:hover, .buscador-lista .activa { background: #eaf4f1; }
+.buscador-lista small { color: var(--tinta-suave); }
+.buscador-nota { padding: .4rem .6rem; font-size: .82rem; color: var(--tinta-suave); }
+.buscador-aviso { margin: 0; font-size: .82rem; color: var(--aviso); }
+.buscador-aviso:empty { display: none; }
+
 /* Situación / circunstancias */
 .situacion { margin-top: 1.6rem; }
 .situacion h2 { font-size: 1.2rem; margin: 0 0 .2rem; }

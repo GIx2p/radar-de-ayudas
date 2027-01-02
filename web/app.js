@@ -26,7 +26,6 @@ const SITS_MIEMBRO = [
   ["autonomo", "Autónomo/a"],
   ["mujer", "Mujer"],
   ["violencia_genero", "Víctima de violencia de género"],
-  ["migracion", "Migrante o retornado/a"],
   ["orfandad", "Orfandad o viudedad"],
   ["terrorismo", "Víctima de terrorismo"],
 ];
@@ -126,9 +125,28 @@ let MUNI_CCAA = {};   // nombre municipio normalizado -> Set de comunidades dond
 // Normaliza para comparar nombres (minúsculas, sin acentos).
 function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
 
+// El INE pone el artículo detrás ("Coruña, A"); así lo escribe la gente: "A Coruña".
+function nombreNatural(nombre) {
+  return nombre.split("/").map((n) => {
+    const m = n.match(/^(.+), (a|as|o|os|el|la|los|las|els|les|es|sa|ses|illes|l')$/i);
+    return m ? m[2] + (m[2].endsWith("'") ? "" : " ") + m[1] : n;
+  }).join("/");
+}
+// Todas las formas de escribir un nombre, normalizadas: "Sagunt/Sagunto" -> sagunt, sagunto.
+function variantes(nombre) {
+  const t = (nombre || "").replace(/’/g, "'").replace(/\s+/g, " ");
+  return [...new Set([t, nombreNatural(t), ...t.split("/").map(nombreNatural)].map(norm))].filter(Boolean);
+}
+
+// Municipios que han cambiado de nombre: la BDNS sigue usando el anterior.
+const NOMBRE_ANTERIOR = { "Val de Goñi/Goñerri": "Goñi", "Benlloc": "Benlloch" };
+let MUNIS = [];       // { nombre (INE), texto (como lo escribe la gente), prov, ccaa, vars }
+
 // Índice municipio -> comunidad(es), a partir de los datos del INE.
 function construyeMuniIndex() {
   MUNI_CCAA = {};
+  MUNIS = GEO.provincias.flatMap((p) => (GEO.municipios[p.id] || []).map((m) =>
+    ({ nombre: m, texto: nombreNatural(m), prov: p.nombre, ccaa: p.ccaa, vars: variantes(m).concat(variantes(NOMBRE_ANTERIOR[m])) })));
   const provCCAA = {}; GEO.provincias.forEach((p) => { provCCAA[p.id] = p.ccaa; });
   for (const [pid, lista] of Object.entries(GEO.municipios)) {
     const ccaa = provCCAA[pid];
@@ -205,7 +223,7 @@ function geoDe(a) {
     else { ccaaSet = new Set(); estatal = estatalReg; }
   }
 
-  a._geo = { estatal, ccaaSet, ccaa: [...ccaaSet][0] || null, provincia, ciudad, ciudadN };
+  a._geo = { estatal, ccaaSet, ccaa: [...ccaaSet][0] || null, provincia, ciudad, ciudadV: variantes(ciudad) };
   return a._geo;
 }
 
@@ -290,16 +308,147 @@ function actualizaProvincias() {
   const ccaa = $("f-ccaa").value;
   const sel = $("f-provincia");
   sel.innerHTML = '<option value="">Todas</option>';
-  $("f-ayuntamiento").value = ""; actualizaMunicipios();
+  ponAyuntamiento(null);
   if (!ccaa) { sel.disabled = true; return; }
-  addOptions(sel, GEO.provincias.filter((p) => p.ccaa === ccaa).map((p) => p.nombre).sort((a, b) => a.localeCompare(b, "es")));
+  GEO.provincias.filter((p) => p.ccaa === ccaa).sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).forEach((p) => {
+    const o = document.createElement("option"); o.value = p.nombre; o.textContent = nombreNatural(p.nombre); sel.appendChild(o);
+  });
   sel.disabled = false;
 }
-function actualizaMunicipios() {
-  const dl = $("lista-municipios"); if (dl) dl.innerHTML = "";
-  const prov = GEO.provincias.find((p) => p.nombre === $("f-provincia").value);
-  if (!prov || !dl) return;
-  (GEO.municipios[prov.id] || []).forEach((m) => { const o = document.createElement("option"); o.value = m; dl.appendChild(o); });
+
+// --- Buscador de ayuntamiento ---
+// Solo filtra un ayuntamiento ELEGIDO de la lista. Lo que se escribe y no se elige no
+// filtra nada y se avisa: una errata nunca puede esconder ayudas sin decirlo.
+let AYTO = null;         // elemento de MUNIS elegido, o null
+let OPCIONES = [];       // los que enseña ahora la lista
+let ACTIVA = -1;         // posición marcada con las flechas del teclado
+const MAX_OPCIONES = 60;
+
+function ponAyuntamiento(m, texto) {
+  AYTO = m || null;
+  $("f-ayuntamiento").value = m ? m.texto : (texto || "");
+  cierraMunicipios();
+  avisaAyuntamiento();
+}
+function eligeAyuntamiento(m) {
+  if ($("f-ccaa").value !== m.ccaa) { $("f-ccaa").value = m.ccaa; actualizaProvincias(); }
+  $("f-provincia").value = m.prov;
+  ponAyuntamiento(m);
+}
+function avisaAyuntamiento() {
+  const t = $("f-ayuntamiento").value.trim();
+  $("aviso-ayuntamiento").textContent = t && !AYTO
+    ? `«${t}» no está elegido de la lista, así que no lo tenemos en cuenta. Elige tu ayuntamiento.` : "";
+}
+// Los municipios de la provincia elegida; si no, los de la comunidad; si no, todos.
+function munisDelLugar() {
+  const prov = $("f-provincia").value, ccaa = $("f-ccaa").value;
+  return MUNIS.filter((m) => (prov ? m.prov === prov : !ccaa || m.ccaa === ccaa));
+}
+// Primero los que empiezan por lo escrito; después, los que lo tienen al empezar otra palabra.
+function buscaMunis(q, lista) {
+  const empieza = [], dentro = [];
+  lista.forEach((m) => {
+    if (m.vars.some((v) => v.startsWith(q))) empieza.push(m);
+    else if (m.vars.some((v) => v.split(/[\s\-,'/]+/).some((_, i, p) => i && p.slice(i).join(" ").startsWith(q)))) dentro.push(m);
+  });
+  const exacto = (m) => (m.vars.includes(q) ? 0 : 1);
+  return empieza.sort((a, b) => exacto(a) - exacto(b)).concat(dentro);
+}
+// Cuántas letras hay que cambiar, quitar, poner o intercambiar para pasar de una palabra a otra.
+function erratas(a, b) {
+  const d = [...Array(a.length + 1)].map((_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function parecidos(q, lista) {
+  const tope = q.length < 4 ? 0 : q.length < 7 ? 1 : 2;
+  return lista.map((m) => [Math.min(...m.vars.map((v) => (Math.abs(v.length - q.length) > tope ? 9 : erratas(q, v)))), m])
+    .filter(([n]) => n <= tope).sort((a, b) => a[0] - b[0]).map(([, m]) => m);
+}
+function cierraMunicipios() {
+  OPCIONES = []; ACTIVA = -1;
+  $("lista-municipios").hidden = true;
+  $("f-ayuntamiento").setAttribute("aria-expanded", "false");
+  $("f-ayuntamiento").removeAttribute("aria-activedescendant");
+}
+function abreMunicipios() {
+  // Con uno ya elegido, se enseñan todos los del lugar, para poder cambiarlo.
+  const q = AYTO ? "" : norm($("f-ayuntamiento").value).replace(/’/g, "'").replace(/\s+/g, " ");
+  const lugar = munisDelLugar(), prov = $("f-provincia").value;
+  let nota = "", lista = q ? buscaMunis(q, lugar) : lugar;
+  if (!q && !prov) { lista = []; nota = "Escribe las primeras letras de tu ayuntamiento."; }
+  else if (!lista.length) {
+    const fuera = buscaMunis(q, MUNIS);
+    const casi = fuera.length ? [] : parecidos(q, lugar).concat(parecidos(q, MUNIS).filter((m) => !lugar.includes(m)));
+    lista = fuera.length ? fuera : casi;
+    nota = fuera.length ? "No está donde has elegido. En otros sitios:"
+      : casi.length ? "No hay ninguno con ese nombre. ¿Es uno de estos?"
+      : "No hay ninguno con ese nombre. Prueba con las primeras letras.";
+  }
+  const tope = q || !prov ? MAX_OPCIONES : lista.length;
+  const ul = $("lista-municipios");
+  ul.innerHTML = ""; OPCIONES = lista.slice(0, tope); ACTIVA = -1;
+  const ponNota = (t) => {
+    const li = document.createElement("li"); li.className = "buscador-nota"; li.setAttribute("role", "presentation");
+    li.textContent = t; ul.appendChild(li);
+  };
+  if (nota) ponNota(nota);
+  OPCIONES.forEach((m, i) => {
+    const li = document.createElement("li");
+    li.id = "muni-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", m === AYTO ? "true" : "false");
+    li.textContent = m.texto;
+    if (m.prov !== prov) {
+      const s = document.createElement("small"); s.textContent = ` · ${nombreNatural(m.prov)}`; li.appendChild(s);
+    }
+    li.addEventListener("click", () => eligeAyuntamiento(m));
+    ul.appendChild(li);
+  });
+  if (lista.length > tope) ponNota(`Hay ${lista.length - tope} más. Sigue escribiendo.`);
+  ul.hidden = false; ul.scrollTop = 0;
+  $("f-ayuntamiento").setAttribute("aria-expanded", "true");
+  $("f-ayuntamiento").removeAttribute("aria-activedescendant");
+  if (AYTO) marcaOpcion(OPCIONES.indexOf(AYTO));
+}
+function marcaOpcion(i) {
+  const ul = $("lista-municipios");
+  ul.querySelectorAll(".activa").forEach((li) => li.classList.remove("activa"));
+  ACTIVA = i;
+  const li = $("muni-" + i); if (!li) return;
+  li.classList.add("activa"); li.scrollIntoView({ block: "nearest" });
+  $("f-ayuntamiento").setAttribute("aria-activedescendant", li.id);
+}
+function iniciaBuscadorAyuntamiento() {
+  const inp = $("f-ayuntamiento"), ul = $("lista-municipios");
+  inp.addEventListener("focus", () => { inp.select(); abreMunicipios(); });
+  inp.addEventListener("click", () => { if (ul.hidden) abreMunicipios(); });
+  inp.addEventListener("input", () => { AYTO = null; $("aviso-ayuntamiento").textContent = ""; abreMunicipios(); });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (ul.hidden) { abreMunicipios(); return; }
+      const n = OPCIONES.length; if (!n) return;
+      marcaOpcion(e.key === "ArrowDown" ? (ACTIVA + 1) % n : (ACTIVA <= 0 ? n : ACTIVA) - 1);
+    } else if (e.key === "Enter" && !ul.hidden) {
+      e.preventDefault();
+      if (ACTIVA >= 0) eligeAyuntamiento(OPCIONES[ACTIVA]);
+      else if (OPCIONES.length === 1) eligeAyuntamiento(OPCIONES[0]);
+    } else if (e.key === "Escape") cierraMunicipios();
+  });
+  // Pulsar en la lista no le quita el foco a la casilla.
+  ul.addEventListener("mousedown", (e) => e.preventDefault());
+  inp.addEventListener("blur", () => {
+    if (!AYTO) {
+      // Escrito entero y sin duda posible: vale como elegido.
+      const q = norm(inp.value), iguales = q ? munisDelLugar().filter((m) => m.vars.includes(q)) : [];
+      if (iguales.length === 1) { eligeAyuntamiento(iguales[0]); return; }
+    }
+    cierraMunicipios(); avisaAyuntamiento();
+  });
 }
 
 // --------------------------------------------------------------------------- //
@@ -351,7 +500,6 @@ function tarjeta(a) {
 function aplica() {
   const q = $("busqueda").value.trim().toLowerCase();
   const ccaa = $("f-ccaa").value;
-  const ayto = norm($("f-ayuntamiento").value);
   const fin = $("f-finalidad").value;
   const claves = clavesPerfil();
 
@@ -362,18 +510,18 @@ function aplica() {
       const g = geoDe(a);
       if (!g.estatal) {
         if (!g.ccaaSet.has(ccaa)) return false;
-        if (ayto && g.ciudad && g.ciudadN !== ayto) return false;
+        if (AYTO && g.ciudad && !g.ciudadV.some((v) => AYTO.vars.includes(v))) return false;
       }
     }
     if (fin && a.finalidad !== fin) return false;
-    // Circunstancias del hogar (declaradas + derivadas): debe casar al menos una.
-    if (claves.size) {
-      const cs = a.circunstancias || [];
-      let casa = false;
-      for (const c of claves) if (cs.includes(c)) { casa = true; break; }
-      if (!casa) return false;
+    // Circunstancias del hogar (declaradas + derivadas): si la ayuda va dirigida a
+    // alguna situación, debe casar al menos una. Las que no van dirigidas a ninguna
+    // son para cualquier vecino: el perfil no las esconde.
+    const cs = a.circunstancias || [];
+    if (claves.size && cs.length) {
+      if (!cs.some((c) => claves.has(c))) return false;
     } else if (!incluirOtras && a.relevancia_familiar === false) {
-      // Sin perfil rellenado: por defecto solo bienestar familiar.
+      // Por defecto, solo bienestar familiar.
       return false;
     }
     if (q) {
@@ -565,23 +713,29 @@ function estadoActual() {
     hogar: JSON.parse(JSON.stringify(HOGAR)),
     miembros: JSON.parse(JSON.stringify(MIEMBROS)),
     incluirOtras,
-    ccaa: $("f-ccaa").value, provincia: $("f-provincia").value, ayto: $("f-ayuntamiento").value,
+    ccaa: $("f-ccaa").value, provincia: $("f-provincia").value, ayto: AYTO ? AYTO.nombre : "",
     tema: $("f-finalidad").value, q: $("busqueda").value,
   };
+}
+// Quita de un perfil guardado las situaciones que la web ya no ofrece.
+function sitsVigentes(sits) {
+  return Object.fromEntries(Object.entries(sits || {}).filter(([k]) => SITS_MIEMBRO.some(([c]) => c === k)));
 }
 // Carga un objeto perfil en la UI (hogar, miembros, ubicación, tema).
 function aplicaEstado(p) {
   p = p || {};
   HOGAR = Object.assign(hogarVacio(), p.hogar || {});
   MIEMBROS = Array.isArray(p.miembros) && p.miembros.length
-    ? p.miembros.map((m) => ({ anio: m.anio || "", sits: m.sits || {} }))
+    ? p.miembros.map((m) => ({ anio: m.anio || "", sits: sitsVigentes(m.sits) }))
     : [miembroVacio()];
   HOGAR.numMiembros = MIEMBROS.length;
   incluirOtras = !!p.incluirOtras;
   const chk = $("incluir-otras"); if (chk) chk.checked = incluirOtras;
   $("f-ccaa").value = p.ccaa || ""; actualizaProvincias();
-  $("f-provincia").value = p.provincia || ""; actualizaMunicipios();
-  $("f-ayuntamiento").value = p.ayto || "";
+  // "CoruÃ±a, A": así se guardó hasta enero de 2027, cuando el nombre estaba mal escrito.
+  $("f-provincia").value = (p.provincia || "").replace("CoruÃ±a", "Coruña");
+  const suyo = p.ayto ? munisDelLugar().filter((m) => m.vars.includes(norm(p.ayto))) : [];
+  if (suyo.length === 1) eligeAyuntamiento(suyo[0]); else ponAyuntamiento(null, p.ayto);
   $("f-finalidad").value = p.tema || "";
   $("busqueda").value = p.q || "";
   construyeBloques();
@@ -652,7 +806,10 @@ async function init() {
   // La búsqueda NO es automática: solo se ejecuta al pulsar "Buscar" o Enter.
   // Los demás controles solo actualizan su estado (sin relanzar la búsqueda).
   $("f-ccaa").addEventListener("change", actualizaProvincias);
-  $("f-provincia").addEventListener("change", actualizaMunicipios);
+  $("f-provincia").addEventListener("change", () => {
+    if (!AYTO || AYTO.prov !== $("f-provincia").value) ponAyuntamiento(null);
+  });
+  iniciaBuscadorAyuntamiento();
   $("buscar").addEventListener("click", aplica);
   const bR = $("refinar"); if (bR) bR.addEventListener("click", aplica);
   $("busqueda").addEventListener("keydown", (e) => { if (e.key === "Enter") aplica(); });

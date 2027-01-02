@@ -53,7 +53,6 @@ CIRCUNSTANCIAS = {
     "estudiante":        ("Estudiante (yo o mis hijos)",     ["beca", "estudiant", "material escolar", "comedor escolar", "transporte escolar", "universi", "formacion", "matricula", "libros de texto", "ayuda al estudio"]),
     "salud":             ("Enfermedad o problema de salud",  ["enferm", "tratamiento medic", "oftalm", "optic", "dental", "protesis", "audifono", "farmac", "rehabilitacion funcional", "salud mental", "oncolog"]),
     "vulnerabilidad":    ("Pocos ingresos / vulnerabilidad", ["emergencia social", "vulnerabilidad", "exclusion", "pobreza", "necesidades basicas", "ayuda de emergencia", "atencion social", "situacion de necesidad", "renta minima", "ingreso minimo", "garantia alimentaria", "ayuda asistencial", "beneficas y asistenciales", "prestaciones sociales"]),
-    "migracion":         ("Migrante o retornado/a",          ["migrant", "inmigra", "refugiad", "retorno", "asilo"]),
     "rural":             ("Vivo en zona rural",              ["medio rural", "despoblacion", "nucleo rural", "zona rural"]),
     "autonomo":          ("Autónomo/a",                      ["autonomo", "cuenta propia", "emprend", "autoempleo", "cuota cero", "autoocupacion"]),
     "acogimiento":       ("Acogimiento o tutela",            ["acogimiento", "familia acogedora", "tutela", "guarda y custodia", "menores tutelad"]),
@@ -66,7 +65,7 @@ CIRCUNSTANCIAS = {
 FAMILIARES = {
     "discapacidad", "desempleo", "familia_numerosa", "monoparental", "hijos",
     "dependencia", "cuidadores", "mayores", "jovenes", "mujer", "violencia_genero",
-    "estudiante", "salud", "vulnerabilidad", "migracion",
+    "estudiante", "salud", "vulnerabilidad",
     "acogimiento", "orfandad", "terrorismo",
 }
 
@@ -80,6 +79,20 @@ FINALIDADES_BIENESTAR = {
     na("Otras Prestaciones económicas"),
     na("Sanidad"),
 }
+
+# Ayudas dirigidas específicamente a inmigrantes de fuera de la UE: el Radar no las recoge.
+# Solo se mira el título y solo palabras que nombran a esas personas, también en catalán y
+# gallego. No cuentan "emigrante" ni "retorno" (los españoles retornados siguen dentro),
+# ni "asilo" a secas (hay residencias de mayores que se llaman así).
+SOLO_INMIGRANTES = re.compile(
+    r"\b(?:in|im)?migrant|\b(?:in|im)?migrad[oae]s?\b|\brefugiad|\brefugiat|\brefuxiad|\bapatrid"
+    r"|proteccion? (?:internacional|temporal)|(?:sol(?:·l)?icitante?s?|demandantes?|derecho) (?:de|d') ?asil")
+# Si el título nombra también a alguno de estos grupos, la ayuda no es solo para inmigrantes: se queda.
+OTROS_GRUPOS = {"discapacidad", "dependencia", "familia_numerosa", "monoparental", "mayores"}
+
+
+def solo_inmigrantes(a: dict, circ: list) -> bool:
+    return bool(SOLO_INMIGRANTES.search(na(a.get("titulo", "")))) and not OTROS_GRUPOS & set(circ)
 
 
 def clasifica(a: dict) -> tuple[list, bool]:
@@ -104,14 +117,25 @@ def main():
 
     cont = Counter()
     rel = 0
+    # Las que se apartan quedan anotadas con su motivo: ninguna sale del catálogo sin explicación.
+    dentro, apartadas = [], d.get("apartadas", [])
     for a in ay:
         circ, relevante = clasifica(a)
+        if solo_inmigrantes(a, circ):
+            apartadas.append({"id": a.get("id"), "titulo": a.get("titulo"),
+                              "motivo": "Dirigida específicamente a inmigrantes de fuera de la UE"})
+            continue
+        dentro.append(a)
         a["circunstancias"] = circ
         a["relevancia_familiar"] = relevante
         for c in circ:
             cont[c] += 1
         if relevante:
             rel += 1
+
+    ay = d["ayudas"] = dentro
+    d["total"] = len(ay)
+    d["apartadas"] = apartadas
 
     # Diccionario de etiquetas legibles para la web
     d["circunstancias_catalogo"] = {k: v[0] for k, v in CIRCUNSTANCIAS.items()}
@@ -120,6 +144,9 @@ def main():
     n = len(ay)
     print(f"  · clasificadas {n} ayudas | relevancia_familiar: {rel} ({100*rel//n}%) | "
           f"sin circunstancia: {sum(1 for a in ay if not a['circunstancias'])}")
+    print(f"  · apartadas (solo para inmigrantes de fuera de la UE): {len(apartadas)}")
+    for a in apartadas:
+        print(f"      {a['id']} {a['titulo'][:100]}")
     print("  · por circunstancia:")
     for clave, (nombre, _) in CIRCUNSTANCIAS.items():
         print(f"      {nombre:<34} {cont.get(clave,0)}")

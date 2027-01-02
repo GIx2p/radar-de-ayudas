@@ -22,12 +22,17 @@ PROV_CCAA = {
  "04":"Andalucía","11":"Andalucía","14":"Andalucía","18":"Andalucía","21":"Andalucía","23":"Andalucía","29":"Andalucía","41":"Andalucía",
  "30":"Región de Murcia","35":"Canarias","38":"Canarias","51":"Ceuta","52":"Melilla",
 }
+def bien_escrito(n):
+    """La fuente trae algún nombre con las letras estropeadas ("CoruÃ±a, A"); se recompone."""
+    try: return n.encode("latin-1").decode("utf-8")
+    except UnicodeError: return n
+
 prov = baja("provincias.json")
 muni = baja("municipios.json")
-provincias = [{"id":p["provincia_id"],"nombre":p["nombre"],"ccaa":PROV_CCAA.get(p["provincia_id"],"?")} for p in prov]
+provincias = [{"id":p["provincia_id"],"nombre":bien_escrito(p["nombre"]),"ccaa":PROV_CCAA.get(p["provincia_id"],"?")} for p in prov]
 municipios = {}
 for m in muni:
-    municipios.setdefault(m["provincia_id"], []).append(m["nombre"])
+    municipios.setdefault(m["provincia_id"], []).append(bien_escrito(m["nombre"]))
 for k in municipios: municipios[k].sort()
 out = {"provincias": sorted(provincias, key=lambda x:x["nombre"]), "municipios": municipios}
 ruta = RAIZ/"web"/"geo.json"
